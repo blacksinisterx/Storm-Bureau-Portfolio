@@ -2,7 +2,7 @@
 
 **Classified intelligence bureau-themed portfolio** for Aiza Ali — AI Security Researcher & Computer Science student at FAST-NUCES (Expected Jun 2026).
 
-Live site: deployed via Vercel from this repository.
+**Live site:** https://storm-bureau-portfolio.vercel.app/
 
 ---
 
