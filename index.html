@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080f">
+
+  <title>AIZA — Bureau File | AI Security Researcher</title>
+
+  <meta name="description" content="Portfolio of Aiza — AI Security Researcher specializing in Agentic Systems, Adversarial AI, and LLM Safety. FAST-NUCES.">
+  <meta property="og:title" content="AIZA — Bureau File">
+  <meta property="og:description" content="AI Security Researcher. Agentic Systems. Adversarial AI. LLM Safety.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AIZA — Bureau File">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+</head>
+<body>
+
+  <!-- ══ BOOT SCREEN ══ -->
+  <div id="boot-screen" class="boot-screen" aria-hidden="true">
+    <div class="boot-lines"></div>
+    <div class="boot-progress-container">
+      <div class="boot-progress-bar"></div>
+    </div>
+    <button class="boot-skip" id="boot-skip" aria-label="Skip boot sequence">[ SKIP — ESC ]</button>
+  </div>
+
+  <!-- ══ NEURAL NETWORK CANVAS ══ -->
+  <canvas class="neural-canvas" id="neural-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══ SCANLINE OVERLAY ══ -->
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- ══ MAIN APP ══ -->
+  <div class="app" id="app" style="opacity:0;">
+
+    <!-- TOP BAR -->
+    <nav class="top-bar" role="navigation" aria-label="Bureau navigation">
+      <div class="top-bar-left">
+        <img src="/assets/emblem.svg"
+             alt="Bureau of Talent Acquisition emblem"
+             class="bureau-emblem bureau-label"
+             width="20" height="20">
+        <span class="bureau-name bureau-label">BUREAU OF TALENT ACQUISITION</span>
+      </div>
+      <div class="top-bar-right">
+        <time class="live-clock" id="live-clock" aria-label="Current time"></time>
+        <button class="mode-toggle"
+                id="mode-toggle"
+                aria-pressed="false"
+                aria-label="Toggle professional mode">
+          STANDARD VIEW
+        </button>
+      </div>
+    </nav>
+
+    <!-- CHARACTER SIDEBAR -->
+    <aside class="sidebar" role="complementary" aria-label="Subject dossier">
+
+      <div class="character-zone">
+        <div class="character-image-wrapper">
+          <img src="/assets/character/storm-idle.png"
+               alt="Aiza — Bureau operative silhouette"
+               class="character-img"
+               id="character-img"
+               width="280"
+               loading="eager">
+        </div>
+        <div class="character-monogram" aria-hidden="true">
+          <div class="monogram-inner">A</div>
+        </div>
+      </div>
+
+      <div class="dossier-stats">
+        <div class="stats-table" aria-label="Subject dossier stats">
+          <div class="stat-row">
+            <span class="stat-label">CODENAME</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value sidebar-name" data-text="AIZA">AIZA</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">STATUS</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value">Active — Available</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">RANK</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value">AI Engineer</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">FACTION</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value">FAST-NUCES</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">DOMAIN</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value">Agentic AI · Security</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">THREAT</span>
+            <span class="stat-sep"> : </span>
+            <span class="stat-value threat-value">Hire Immediately</span>
+          </div>
+        </div>
+
+        <div class="stats-divider" aria-hidden="true"></div>
+
+        <div class="clearance-section" aria-label="Clearance level: Maximum">
+          <span class="clearance-label">CLEARANCE LEVEL</span>
+          <div class="clearance-bar" aria-hidden="true">
+            <span class="clearance-segment"></span>
+            <span class="clearance-segment"></span>
+            <span class="clearance-segment"></span>
+            <span class="clearance-segment"></span>
+            <span class="clearance-segment"></span>
+          </div>
+          <span class="clearance-text">MAXIMUM</span>
+        </div>
+
+        <img src="/assets/stamp.svg"
+             alt=""
+             class="stamp"
+             aria-hidden="true"
+             width="64">
+
+        <div class="social-links">
+          <a href="https://github.com/blacksinisterx"
+             class="social-link"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="GitHub profile">[ GH ]</a>
+          <a href="https://www.linkedin.com/in/aiza-ali-03-ai"
+             class="social-link"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="LinkedIn profile">[ LI ]</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MISSION BOARD -->
+    <main class="mission-board" id="mission-board" role="main">
+      <h1 class="sr-only">AIZA</h1>
+
+      <div class="mission-grid">
+
+        <!-- MISSION 01 -->
+        <article class="mission-card"
+                 id="card-01"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Mission 01: Identify the Subject — open dossier">
+          <div class="card-thumbnail">
+            <img src="/assets/scenes/mission-01.png"
+                 alt="Mission 1 scene — classified subject profile dossier"
+                 loading="lazy">
+            <div class="card-scanner" aria-hidden="true"></div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-top">
+              <span class="mission-code">MISSION-01</span>
+              <span class="classification-badge classified" aria-label="Classification: Classified">CLASSIFIED</span>
+            </div>
+            <h2 class="card-title">Identify the Subject</h2>
+            <p class="card-subtitle">Personal Profile — Clearance Required</p>
+            <div class="card-row-bottom">
+              <span class="card-read-time">DOSSIER FILE</span>
+              <span class="card-chevron" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISSION 02 -->
+        <article class="mission-card"
+                 id="card-02"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Mission 02: Assess Capabilities — open skill matrix">
+          <div class="card-thumbnail">
+            <img src="/assets/scenes/mission-02.png"
+                 alt="Mission 2 scene — technical capabilities assessment overview"
+                 loading="lazy">
+            <div class="card-scanner" aria-hidden="true"></div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-top">
+              <span class="mission-code">MISSION-02</span>
+              <span class="classification-badge active" aria-label="Classification: Active">ACTIVE</span>
+            </div>
+            <h2 class="card-title">Assess Capabilities</h2>
+            <p class="card-subtitle">Technical Skills — Full Spectrum</p>
+            <div class="card-row-bottom">
+              <span class="card-read-time">SKILL MATRIX</span>
+              <span class="card-chevron" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISSION 03 -->
+        <article class="mission-card"
+                 id="card-03"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Mission 03: Field Operations — open engineering projects log">
+          <div class="card-thumbnail">
+            <img src="/assets/scenes/mission-03.png"
+                 alt="Mission 3 scene — engineering field operations deployed projects"
+                 loading="lazy">
+            <div class="card-scanner" aria-hidden="true"></div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-top">
+              <span class="mission-code">MISSION-03</span>
+              <span class="classification-badge classified" aria-label="Classification: Classified">CLASSIFIED</span>
+            </div>
+            <h2 class="card-title">Field Operations</h2>
+            <p class="card-subtitle">Engineering Projects — Deployed</p>
+            <div class="card-row-bottom">
+              <span class="card-read-time">OPERATION LOG</span>
+              <span class="card-chevron" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISSION 04 -->
+        <article class="mission-card"
+                 id="card-04"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Mission 04: Research Division — open academic research intel">
+          <div class="card-thumbnail">
+            <img src="/assets/scenes/mission-04.png"
+                 alt="Mission 4 scene — research division academic publications"
+                 loading="lazy">
+            <div class="card-scanner" aria-hidden="true"></div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-top">
+              <span class="mission-code">MISSION-04</span>
+              <span class="classification-badge active" aria-label="Classification: Active">ACTIVE</span>
+            </div>
+            <h2 class="card-title">Research Division</h2>
+            <p class="card-subtitle">Academic Research — Peer Reviewed</p>
+            <div class="card-row-bottom">
+              <span class="card-read-time">INTEL REPORT</span>
+              <span class="card-chevron" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISSION 05 -->
+        <article class="mission-card"
+                 id="card-05"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Mission 05: Establish Contact — open secure channel">
+          <div class="card-thumbnail">
+            <img src="/assets/scenes/mission-05.png"
+                 alt="Mission 5 scene — secure communication channel transmission"
+                 loading="lazy">
+            <div class="card-scanner" aria-hidden="true"></div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-top">
+              <span class="mission-code">MISSION-05</span>
+              <span class="classification-badge active" aria-label="Classification: Active">ACTIVE</span>
+            </div>
+            <h2 class="card-title">Establish Contact</h2>
+            <p class="card-subtitle">Open Channel — Transmission Ready</p>
+            <div class="card-row-bottom">
+              <span class="card-read-time">SECURE CHANNEL</span>
+              <span class="card-chevron" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- MISSION PANEL -->
+    <div class="mission-panel"
+         id="mission-panel"
+         role="dialog"
+         aria-label="Mission details panel"
+         aria-hidden="true">
+
+      <div class="panel-header">
+        <img class="panel-header-bg" src="" alt="" aria-hidden="true">
+        <div class="panel-header-gradient" aria-hidden="true"></div>
+        <div class="panel-header-content">
+          <span class="panel-mission-code"></span>
+          <h2 class="panel-mission-title"></h2>
+          <span class="panel-classification-badge classification-badge"></span>
+        </div>
+        <button class="panel-close"
+                id="panel-close"
+                aria-label="Close mission panel">[ CLOSE × ]</button>
+      </div>
+
+      <div class="panel-body" id="panel-body" role="region" aria-label="Mission content"></div>
+    </div>
+
+    <!-- BOARD OVERLAY -->
+    <div class="board-overlay"
+         id="board-overlay"
+         aria-hidden="true"
+         role="presentation"></div>
+
+  </div><!-- /.app -->
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

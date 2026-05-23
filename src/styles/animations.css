@@ -1,0 +1,123 @@
+/* Scanline overlay layers */
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+}
+
+/* Static grain texture */
+.scanline-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 4px
+  );
+}
+
+/* Moving sweep */
+.scanline-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  background: linear-gradient(
+    transparent,
+    rgba(167, 139, 250, 0.03),
+    transparent
+  );
+  animation: scanline-sweep 8000ms linear infinite;
+  top: -40vh;
+}
+
+@keyframes scanline-sweep {
+  from { top: -40vh; }
+  to   { top: 100vh; }
+}
+
+/* Glitch keyframes — applied to pseudo-elements via .glitch class */
+@keyframes glitch-before {
+  0%, 100% { transform: none; opacity: 0; }
+  20%       { transform: translateX(-2px); opacity: 1; clip-path: inset(20% 0 60% 0); }
+  40%       { transform: translateX(3px);  opacity: 1; clip-path: inset(40% 0 40% 0); }
+  60%       { transform: translateX(-1px); opacity: 1; clip-path: inset(60% 0 20% 0); }
+  80%       { transform: none; opacity: 0; }
+}
+
+@keyframes glitch-after {
+  0%, 100% { transform: none; opacity: 0; }
+  20%       { transform: translateX(2px);  opacity: 1; clip-path: inset(60% 0 20% 0); }
+  40%       { transform: translateX(-3px); opacity: 1; clip-path: inset(20% 0 60% 0); }
+  60%       { transform: translateX(1px);  opacity: 1; clip-path: inset(40% 0 40% 0); }
+  80%       { transform: none; opacity: 0; }
+}
+
+/* Glitch class applied by JS to sidebar name */
+.sidebar-name {
+  position: relative;
+  display: inline-block;
+}
+
+.sidebar-name::before,
+.sidebar-name::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-name.glitch::before {
+  color: rgba(167, 139, 250, 0.8);
+  animation: glitch-before 80ms steps(1) forwards;
+}
+
+.sidebar-name.glitch::after {
+  color: rgba(201, 168, 76, 0.8);
+  animation: glitch-after 80ms steps(1) forwards;
+}
+
+/* Boot screen typing cursor */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.boot-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: blink-cursor 600ms step-start infinite;
+  margin-left: 2px;
+}
+
+/* Skill bar fill animation — handled by GSAP, initial state */
+.skill-bar-fill {
+  width: 0;
+  transition: none;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .scanline-overlay::after { animation: none; }
+  .sidebar-name.glitch::before,
+  .sidebar-name.glitch::after { animation: none; opacity: 0; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

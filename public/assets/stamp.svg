@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" opacity="0.85">
+  <!-- Outer dashed circle -->
+  <circle cx="60" cy="60" r="52"
+          fill="none"
+          stroke="#c0392b"
+          stroke-width="3"
+          stroke-dasharray="6 4"/>
+  <!-- Inner solid circle -->
+  <circle cx="60" cy="60" r="44"
+          fill="none"
+          stroke="#c0392b"
+          stroke-width="0.5"/>
+
+  <!-- Arc text paths -->
+  <defs>
+    <path id="stamp-top" d="M 12,60 A 48,48 0 0,1 108,60"/>
+    <path id="stamp-bot" d="M 14,65 A 47,47 0 0,0 106,65"/>
+  </defs>
+
+  <text font-family="'JetBrains Mono', monospace" font-size="7" fill="#c0392b" letter-spacing="0.5">
+    <textPath href="#stamp-top" startOffset="3%">BUREAU OF TALENT ACQUISITION</textPath>
+  </text>
+  <text font-family="'JetBrains Mono', monospace" font-size="7" fill="#c0392b" letter-spacing="0.5">
+    <textPath href="#stamp-bot" startOffset="18%">CLASSIFIED — LEVEL 5</textPath>
+  </text>
+
+  <!-- 5-point star centered at 60,60, outer-r=10, inner-r=4 -->
+  <polygon
+    points="60,50 62.35,57.27 70,57.27 63.82,61.73 66.18,69 60,64.55 53.82,69 56.18,61.73 50,57.27 57.65,57.27"
+    fill="rgba(192,57,43,0.3)"
+    stroke="#c0392b"
+    stroke-width="1"/>
+
+  <!-- Flanking lines -->
+  <line x1="20" y1="60" x2="48" y2="60" stroke="#c0392b" stroke-width="0.5"/>
+  <line x1="72" y1="60" x2="100" y2="60" stroke="#c0392b" stroke-width="0.5"/>
+</svg>

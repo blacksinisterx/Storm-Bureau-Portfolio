@@ -1,0 +1,130 @@
+/* Global resets and base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+  cursor: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--color-violet-deep);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background-color: var(--color-violet-deep);
+  color: var(--color-text-primary);
+}
+
+/* Global scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-violet-dark);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-violet);
+}
+
+/* Custom cursor elements */
+.cursor-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-violet);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 150ms ease,
+              height 150ms ease,
+              border-color 150ms ease;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 100ms ease;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+/* Professional mode global */
+.professional-mode .neural-canvas {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.professional-mode .scanline-overlay {
+  display: none;
+}
+
+.professional-mode .bureau-label {
+  opacity: 0;
+}
+
+/* Touch devices: restore cursor */
+@media (hover: none) {
+  body { cursor: auto; }
+  button { cursor: pointer; }
+  a { cursor: pointer; }
+  .cursor-ring,
+  .cursor-dot { display: none; }
+}
+
+/* Reduced motion: hide canvas and overlays */
+@media (prefers-reduced-motion: reduce) {
+  .neural-canvas { display: none; }
+  .scanline-overlay { display: none; }
+}

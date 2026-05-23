@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Background -->
+  <rect width="32" height="32" fill="#07080f"/>
+  <!-- Hexagon outline (flat-top, circumradius 12, centered at 16,16) -->
+  <polygon
+    points="28,16 22,26.39 10,26.39 4,16 10,5.61 22,5.61"
+    fill="none"
+    stroke="#7c5cbf"
+    stroke-width="1.5"/>
+  <!-- Center diamond (square rotated 45°, size 5, centered at 16,16) -->
+  <rect x="12.5" y="12.5" width="7" height="7"
+        fill="none"
+        stroke="#c9a84c"
+        stroke-width="1"
+        transform="rotate(45 16 16)"/>
+</svg>

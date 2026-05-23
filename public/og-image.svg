@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#07080f"/>
+  <!-- Grid lines -->
+  <line x1="0" y1="315" x2="1200" y2="315" stroke="#1e2235" stroke-width="0.5"/>
+  <line x1="600" y1="0" x2="600" y2="630" stroke="#1e2235" stroke-width="0.5"/>
+
+  <!-- Bureau emblem top-left (simplified) -->
+  <circle cx="80" cy="80" r="48" fill="none" stroke="#3d2d7a" stroke-width="1.5"/>
+  <circle cx="80" cy="80" r="38" fill="none" stroke="#3d2d7a" stroke-width="0.5"/>
+  <text x="80" y="86" text-anchor="middle"
+        font-family="sans-serif" font-size="14" font-weight="700" fill="#c9a84c">BTA</text>
+
+  <!-- Main name -->
+  <text x="600" y="290"
+        text-anchor="middle"
+        font-family="'Syne', 'Trebuchet MS', sans-serif"
+        font-size="120"
+        font-weight="700"
+        letter-spacing="-4"
+        fill="#e8eaf2">AIZA</text>
+
+  <!-- Title line -->
+  <text x="600" y="350"
+        text-anchor="middle"
+        font-family="'JetBrains Mono', monospace"
+        font-size="18"
+        fill="#6b7a99"
+        letter-spacing="4">AI SECURITY RESEARCHER</text>
+
+  <!-- Subtitle line -->
+  <text x="600" y="400"
+        text-anchor="middle"
+        font-family="'JetBrains Mono', monospace"
+        font-size="14"
+        fill="#3a4460"
+        letter-spacing="2">AGENTIC SYSTEMS · ADVERSARIAL AI · LLM SAFETY</text>
+
+  <!-- Gold accent line -->
+  <line x1="440" y1="315" x2="560" y2="315" stroke="#c9a84c" stroke-width="1"/>
+  <line x1="640" y1="315" x2="760" y2="315" stroke="#c9a84c" stroke-width="1"/>
+
+  <!-- Bottom right watermark -->
+  <text x="1160" y="610"
+        text-anchor="end"
+        font-family="'JetBrains Mono', monospace"
+        font-size="12"
+        fill="#3a4460"
+        letter-spacing="2">BUREAU FILE — CLASSIFIED</text>
+</svg>
