@@ -2,8 +2,7 @@ import { gsap } from 'gsap';
 import { setCharacterState } from './character.js';
 import { drawSpeedLines } from './particles.js';
 
-// TODO: Replace FORMSPREE_ENDPOINT with your endpoint from formspree.io
-const FORMSPREE_ENDPOINT = 'FORMSPREE_ENDPOINT';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdajdppy';
 
 const MISSIONS = {
   '01': { code: 'MISSION-01', title: 'Identify the Subject',  badge: 'classified', scene: '/assets/scenes/mission-01.png' },
