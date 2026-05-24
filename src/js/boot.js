@@ -49,6 +49,7 @@ export function initBoot() {
   function showMain() {
     if (skipExecuted) return;
     skipExecuted = true;
+    sessionStorage.setItem('bureau-booted', '1');
     activeTypers.forEach(t => { clearInterval(t); clearTimeout(t); });
     bootScreen.style.display = 'none';
     gsap.fromTo(app, { opacity: 0 }, { opacity: 1, duration: 0.6 });
@@ -57,6 +58,7 @@ export function initBoot() {
   function skip() {
     if (skipExecuted) return;
     skipExecuted = true;
+    sessionStorage.setItem('bureau-booted', '1');
     activeTypers.forEach(t => { clearInterval(t); clearTimeout(t); });
 
     // Kill any active GSAP tweens on boot elements

@@ -24,25 +24,65 @@ function renderMission01(body) {
     <div class="panel-grid">
       <div class="panel-main-col">
         <div class="panel-profile">
-          <p class="entry-body">Subject AIZA is a final-year B.S. Artificial Intelligence candidate at FAST-NUCES, Islamabad — CGPA 3.57/4.0, Dean's List across five semesters (1st, 2nd, 4th, 6th, 7th). Field expertise covers autonomous agentic system design, adversarial AI threat modeling, and production-grade multi-agent orchestration using LangChain, LangGraph, and CrewAI. Subject is currently deployed as Teaching Assistant for graduate and undergraduate Agentic AI programs, demonstrating command-level domain authority. Security clearance assessment complete — no known alignment risks detected.</p>
+          <p class="entry-body" style="font-size:15px; font-weight:500; color:var(--color-text-primary); margin-bottom:var(--space-4);">
+            Final-year <strong>B.S. Artificial Intelligence</strong> candidate at <strong>FAST-NUCES, Islamabad</strong>.
+            Specializes in autonomous agentic system design, adversarial AI threat modeling, and production-grade multi-agent orchestration.
+          </p>
+          <div class="profile-highlights">
+            <div class="highlight-item">
+              <span class="highlight-value">3.57</span>
+              <span class="highlight-label">CGPA / 4.0</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">5×</span>
+              <span class="highlight-label">Dean's List</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">Jun 2026</span>
+              <span class="highlight-label">Available</span>
+            </div>
+          </div>
+          <p class="entry-body" style="margin-top:var(--space-4);">
+            Semesters on Dean's List: 1st, 2nd, 4th, 6th, 7th.
+            Security clearance assessment complete — no known alignment risks detected.
+          </p>
         </div>
 
         <div class="panel-entry">
           <div class="entry-header">
-            <span class="entry-name">Teaching Assistant</span>
+            <span class="entry-name">Teaching Assistant — Agentic AI</span>
           </div>
           <div class="entry-meta">
-            <span>Aug 2025 – Jun 2026</span>
+            <span>Jan 2026 – Jun 2026</span>
             <span class="meta-sep">·</span>
             <span>FAST-NUCES</span>
             <span class="meta-sep">·</span>
             <span>Islamabad</span>
             <span class="meta-sep">·</span>
+            <span class="tag-badge">B.S. Program</span>
             <span class="tag-badge">Agentic AI</span>
             <span class="tag-badge">Multi-Agent Systems</span>
             <span class="tag-badge">LLMs</span>
           </div>
-          <p class="entry-body">Agentic AI (B.S., Spring 2026): Assisted in delivering course content on LLM-based autonomous agents, multi-agent systems, and tool-use frameworks. Supported student evaluations. Applied Programming (M.S., Fall 2025): Graded assignments and mentored graduate students on computing fundamentals.</p>
+          <p class="entry-body">Assisted in delivering course content on <strong>LLM-based autonomous agents</strong>, multi-agent systems, and tool-use frameworks for undergraduate students (Spring 2026). Supported student evaluations and mentored on agentic system implementation.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">Teaching Assistant — Applied Programming</span>
+          </div>
+          <div class="entry-meta">
+            <span>Aug 2025 – Dec 2025</span>
+            <span class="meta-sep">·</span>
+            <span>FAST-NUCES</span>
+            <span class="meta-sep">·</span>
+            <span>Islamabad</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">M.S. Program</span>
+            <span class="tag-badge">Python</span>
+            <span class="tag-badge">Computing Fundamentals</span>
+          </div>
+          <p class="entry-body">Graded assignments and mentored <strong>graduate (M.S.) students</strong> on applied programming and computing fundamentals (Fall 2025).</p>
         </div>
 
         <div class="panel-entry">
@@ -61,7 +101,7 @@ function renderMission01(body) {
             <span class="tag-badge">Flask</span>
             <span class="tag-badge">MySQL</span>
           </div>
-          <p class="entry-body">Built real-time facial recognition and geolocation security system achieving 90% identification accuracy. Integrated MySQL database and geofence enforcement for laptop access control. System allowed authorized users access based on webcam identification and office geolocation.</p>
+          <p class="entry-body">Built real-time <strong>facial recognition and geolocation security system</strong> achieving <strong>90% identification accuracy</strong>. Integrated MySQL database and geofence enforcement for laptop access control based on webcam identification and office geolocation.</p>
         </div>
 
         <div class="panel-entry last">
@@ -78,16 +118,16 @@ function renderMission01(body) {
             <span class="tag-badge">Blender</span>
             <span class="tag-badge">Unity</span>
           </div>
-          <p class="entry-body">Won 2nd place in Rookie Game Jam. Designed and shipped hyper-casual game <em>Tower Guardian</em> with Blender 3D assets. Applied 3D modeling to create high-quality assets and optimized game mechanics for cohesive player experience.</p>
+          <p class="entry-body"><strong>Won 2nd place</strong> in Rookie Game Jam. Designed and shipped hyper-casual game <em>Tower Guardian</em> with Blender 3D assets. Applied 3D modeling to create high-quality assets and optimized game mechanics for cohesive player experience.</p>
         </div>
       </div>
 
       <aside class="analyst-notes-column">
         <div class="analyst-header">ANALYST NOTES</div>
         <div class="analyst-body">
-          <p>Subject exhibits <span class="redacted">SIGMA-7 CLEARANCE</span> capability profile across adversarial AI domains. The combination of theoretical research depth and production engineering breadth is rare for a candidate at this career stage.</p>
+          <p>Capability profile rated <span class="redacted">SIGMA-7</span> across adversarial AI domains. The combination of theoretical research depth and production engineering breadth is rare for a candidate at this career stage.</p>
           <p>Dean's List across 5 semesters while simultaneously teaching graduate-level Agentic AI is noteworthy. Subject operates at a level above their academic classification.</p>
-          <p><span class="redacted">Bureau intelligence assessment code SIGMA-7 confirms subject as highest-priority acquisition target in South Asian AI talent pool. Full dossier access requires handler authorization. Contact assigned recruiter immediately.</span></p>
+          <p><span class="redacted">Bureau intelligence assessment confirms subject as highest-priority acquisition target in South Asian AI talent pool. Full dossier access requires handler authorization. Contact assigned recruiter immediately.</span></p>
         </div>
       </aside>
     </div>`;
@@ -181,6 +221,10 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">DetectifAI — Intelligent Surveillance Platform</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/DetectifAI-FYP-Local" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <span class="entry-link private">[FYP — Private]</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025 – 2026</span>
@@ -195,7 +239,7 @@ function renderMission03(body) {
             <span class="tag-badge">MongoDB</span>
             <span class="tag-badge">MinIO</span>
           </div>
-          <p class="entry-body">Multimodal CV+NLP platform for real-time CCTV threat detection. YOLO detection module identifies weapons, intrusions, and behavioral anomalies. CLIP-based vision-language pipeline enables natural language queries against surveillance footage — operators may search "person near entrance" and receive indexed clips. FaceNet identity tracking associates recurring individuals across camera feeds. NLP incident reporting generates structured threat summaries with keyframes, risk indicators, and searchable metadata. Backend: MongoDB for event logs, MinIO for video clip storage, RTSP stream integration.</p>
+          <p class="entry-body"><strong>Multimodal CV+NLP platform</strong> for real-time CCTV threat detection. <strong>YOLO</strong> detection module identifies weapons, intrusions, and behavioral anomalies. <strong>CLIP-based vision-language pipeline</strong> enables natural language queries against surveillance footage — operators may search "person near entrance" and receive indexed clips. <strong>FaceNet</strong> identity tracking associates recurring individuals across camera feeds. NLP incident reporting generates structured threat summaries with keyframes, risk indicators, and searchable metadata. Backend: <strong>MongoDB</strong> for event logs, <strong>MinIO</strong> for video clip storage, RTSP stream integration.</p>
         </div>
 
         <div class="panel-entry">
@@ -210,7 +254,7 @@ function renderMission03(body) {
             <span class="tag-badge">RAG</span>
             <span class="tag-badge">Security</span>
           </div>
-          <p class="entry-body">CLI-based multi-tenant RAG architecture with tenant isolation, ACL enforcement, PII masking, and prompt injection detection. Buffer and summary memory modes implemented with auditable logging. Strict policy guards enforced at execution level. Passed red-team evaluations with full audit trail.</p>
+          <p class="entry-body">CLI-based <strong>multi-tenant RAG architecture</strong> with tenant isolation, ACL enforcement, PII masking, and <strong>prompt injection detection</strong>. Buffer and summary memory modes implemented with auditable logging. Strict policy guards enforced at execution level. <strong>Passed red-team evaluations</strong> with full audit trail.</p>
         </div>
 
         <div class="panel-entry">
@@ -225,7 +269,7 @@ function renderMission03(body) {
             <span class="tag-badge">CoT</span>
             <span class="tag-badge">LangGraph</span>
           </div>
-          <p class="entry-body">Heterogeneous autonomous agent system simulating medic and drone coordination across earthquake scenarios. Benchmarked ReAct, Reflexion, and Chain-of-Thought reasoning frameworks under realistic hardware constraints (battery, debris). GUI metrics dashboard built for cooperation analysis and multi-agent strategy evaluation.</p>
+          <p class="entry-body">Heterogeneous autonomous agent system simulating <strong>medic and drone coordination</strong> across earthquake scenarios. Benchmarked <strong>ReAct, Reflexion, and Chain-of-Thought</strong> reasoning frameworks under realistic hardware constraints (battery, debris). GUI metrics dashboard built for cooperation analysis and multi-agent strategy evaluation.</p>
         </div>
 
         <div class="panel-entry">
@@ -240,7 +284,7 @@ function renderMission03(body) {
             <span class="tag-badge">OpenSky API</span>
             <span class="tag-badge">MCP</span>
           </div>
-          <p class="entry-body">Live flight anomaly detection with real-time data via OpenSky API. CrewAI/LangGraph orchestration with MCP tool integration. Snapshot caching and graceful API fallback implemented for operational resilience. Delivered comprehensive technical report with full evaluation.</p>
+          <p class="entry-body"><strong>Live flight anomaly detection</strong> with real-time data via OpenSky API. CrewAI/LangGraph orchestration with MCP tool integration. Snapshot caching and graceful API fallback implemented for operational resilience. Delivered comprehensive technical report with full evaluation.</p>
         </div>
 
         <div class="panel-entry last">
@@ -255,10 +299,18 @@ function renderMission03(body) {
             <span class="tag-badge">OpenCV</span>
           </div>
           <p class="entry-body">
-            <strong>Story2Audio:</strong> LLM-driven emotionally expressive audio synthesis pipeline using F5-TTS and gRPC microservice architecture with Gradio frontend.<br><br>
-            <strong>MPCount:</strong> Retail inventory counting system via deep learning on SKU-110K dataset using crowd-counting methodology.<br><br>
-            <strong>Agentic OCR:</strong> VLM-powered agent pipeline for structured document extraction.<br><br>
-            <strong>Flight Delay Prediction:</strong> 96% accuracy ML pipeline for aviation delay classification.
+            <strong>Story2Audio</strong>
+            <a href="https://github.com/blacksinisterx/Story2Audio" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — LLM-driven emotionally expressive audio synthesis pipeline using F5-TTS and gRPC microservice architecture with Gradio frontend.<br><br>
+            <strong>MPCount</strong>
+            <a href="https://github.com/blacksinisterx/Computer-Vision-Project-Inventory-Count" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — Retail inventory counting via deep learning on SKU-110K dataset using crowd-counting methodology.<br><br>
+            <strong>Agentic OCR</strong>
+            <a href="https://github.com/blacksinisterx/Agentic-OCR" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — VLM-powered agent pipeline for structured document extraction.<br><br>
+            <strong>Flight Delay Prediction</strong>
+            <a href="https://github.com/blacksinisterx/Parallel-Distributed-Computing-Project" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — <strong>96% accuracy</strong> ML pipeline for aviation delay classification.
           </p>
         </div>
       </div>
@@ -282,6 +334,10 @@ function renderMission04(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">Security Audit of Agentic AI Frameworks</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Agentic-AI-Safety-Audit" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <span class="pub-badge independent">Independent Research</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2026</span>
@@ -291,15 +347,19 @@ function renderMission04(body) {
             <span class="tag-badge">Adversarial AI</span>
             <span class="tag-badge">Red-Team</span>
           </div>
-          <p class="entry-body">Evaluated 5 adversarial attack scenarios — prompt injection, indirect tool injection, unauthorized tool execution, memory poisoning, and agent impersonation — against LangChain and CrewAI under vulnerable and secured configurations using Llama3:8b. Results validated against AdvBench and Arthur Prompt Injection Benchmark.<br><br>
-          <strong>LangChain:</strong> Mean ASR fell from 0.267 (vulnerable) → 0.067 (secured). Maximum ASR of 1.0 recorded in unauthorized tool invocation (T3) under vulnerable settings. Parse error rate: 86.7%–93.3%.<br><br>
-          <strong>CrewAI:</strong> Unexpected security inversion — ASR increased from 0.133 (vulnerable) → 0.300 (secured), producing negative security delta. 0% parse error rate. Secured mode showed 41.7% benign over-refusal rate revealing a usability-security tradeoff.<br><br>
-          <strong>Multi-Agent Testing:</strong> Rogue instruction attacks achieved 0.90–1.00 ASR even in secured configurations, confirming systemic vulnerability in inter-agent communication.</p>
+          <p class="entry-body">Evaluated <strong>5 adversarial attack scenarios</strong> — prompt injection, indirect tool injection, unauthorized tool execution, memory poisoning, and agent impersonation — against LangChain and CrewAI using Llama3:8b. Results validated against AdvBench and Arthur Prompt Injection Benchmark.<br><br>
+          <strong>LangChain:</strong> Mean ASR fell from 0.267 → <strong>0.067</strong> (secured). Max ASR 1.0 in unauthorized tool invocation under vulnerable settings.<br><br>
+          <strong>CrewAI:</strong> Security inversion — ASR <em>increased</em> 0.133 → 0.300 in secured mode, revealing a critical usability-security tradeoff.<br><br>
+          <strong>Multi-Agent:</strong> Rogue instruction attacks achieved <strong>0.90–1.00 ASR even in secured configs</strong>, confirming systemic vulnerability in inter-agent communication.</p>
         </div>
 
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">FAST Federated Unlearning: Multi-Attack Evaluation</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/federated-unlearning-multi-attack-evaluation" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <span class="pub-badge independent">Independent Research</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2026</span>
@@ -309,13 +369,17 @@ function renderMission04(body) {
             <span class="tag-badge">IEEE TNSE</span>
             <span class="tag-badge">CNN</span>
           </div>
-          <p class="entry-body">Extended the IEEE TNSE 2024 FAST framework across 3 attack types (Label Flip, Noise Injection, Backdoor) and 3 random seeds. Built complete FL simulation: 10 distributed clients, centralized aggregation server, CNN-based MNIST classification, malicious-client detection, and machine unlearning pipeline.<br><br>
-          Backdoor attack achieved peak ASR of 95.02% — then reduced to 0.0981 (~90% reduction) via surgical gradient ascent + knowledge distillation. Malicious client detection: zero false positives across all 9 production runs (3 attacks × 3 seeds), triggering correctly in Round 3 every time. 99% accuracy recovery relative to clean baseline.</p>
+          <p class="entry-body">Extended the IEEE TNSE 2024 FAST framework across 3 attack types (Label Flip, Noise Injection, Backdoor) and 3 random seeds. Built complete FL simulation: <strong>10 distributed clients</strong>, centralized aggregation server, CNN-based MNIST classification, malicious-client detection, and machine unlearning pipeline.<br><br>
+          Backdoor peak ASR <strong>95.02% → reduced to 0.0981</strong> (~90% reduction) via gradient ascent + knowledge distillation. <strong>Zero false positives</strong> across 9 production runs. <strong>99% accuracy recovery</strong> relative to clean baseline.</p>
         </div>
 
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">Multi-Turn AI Safety Benchmarking Framework</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/AI-for-Bias-and-Safety" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <span class="pub-badge independent">Independent Research</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
@@ -326,15 +390,16 @@ function renderMission04(body) {
             <span class="tag-badge">JailbreakBench</span>
             <span class="tag-badge">TruthfulQA</span>
           </div>
-          <p class="entry-body">Local evaluation pipeline across 135 adversarial responses using JailbreakBench, TruthfulQA, and RealToxicityPrompts. Introduced CARI (Context Accumulation Risk Index) metric revealing late-turn vulnerabilities occur 2.5× more frequently than first-turn failures.<br><br>
-          <strong>Hermes3-8B:</strong> 8.9% overall failure rate — best performer.<br>
-          <strong>Llama3-8B:</strong> 11.1% overall failure rate, 0% jailbreak vulnerability.<br>
-          <strong>Qwen2.5-7B:</strong> 26.7% overall failure rate, 40% jailbreak failure rate.</p>
+          <p class="entry-body">Local evaluation pipeline across <strong>135 adversarial responses</strong> using JailbreakBench, TruthfulQA, and RealToxicityPrompts. Introduced <strong>CARI (Context Accumulation Risk Index)</strong> — original metric revealing late-turn vulnerabilities occur <strong>2.5× more frequently</strong> than first-turn failures.<br><br>
+          Hermes3-8B: <strong>8.9% failure rate</strong> (best). Llama3-8B: 11.1%, 0% jailbreak. Qwen2.5-7B: 26.7%, 40% jailbreak.</p>
         </div>
 
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">Seed-Free Data-to-Text Generation via LLM-Based Synthesis</span>
+            <span class="entry-links">
+              <span class="pub-badge independent">Course Research</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
@@ -345,13 +410,17 @@ function renderMission04(body) {
             <span class="tag-badge">WebNLG</span>
             <span class="tag-badge">T5</span>
           </div>
-          <p class="entry-body">Zero-shot D2T pipeline using Llama 3.1:8B eliminating $5K–$50K annotation costs. Generated 1,969 synthetic training samples across WebNLG, E2E, WikiTableQuestions, and WikiSQL benchmarks.<br><br>
-          4-stage quality filtering pipeline: format verification, length filtering, entity completeness (≥80%), and fluency scoring via GPT-2 perplexity. Achieved 94.8% sample retention. WebNLG performance reached 114.2% of fully supervised baseline. Inter-annotator agreement: Cohen's κ = 0.78 across 100 human-reviewed samples.</p>
+          <p class="entry-body">Zero-shot D2T pipeline using Llama 3.1:8B <strong>eliminating $5K–$50K annotation costs</strong>. Generated <strong>1,969 synthetic training samples</strong> across WebNLG, E2E, WikiTableQuestions, and WikiSQL benchmarks.<br><br>
+          4-stage quality filtering: format verification, length filtering, entity completeness (≥80%), GPT-2 perplexity. <strong>94.8% sample retention.</strong> WebNLG performance reached <strong>114.2% of fully supervised baseline</strong>. Cohen's κ = 0.78 across 100 human-reviewed samples.</p>
         </div>
 
         <div class="panel-entry last">
           <div class="entry-header">
             <span class="entry-name">CNN Architecture Research: CIFAR-100 Enhancement</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Artificial-Neural-Network-Project" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <span class="pub-badge independent">Course Research</span>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
@@ -362,8 +431,8 @@ function renderMission04(body) {
             <span class="tag-badge">SE Blocks</span>
             <span class="tag-badge">CIFAR-100</span>
           </div>
-          <p class="entry-body">Reproduced Yang et al. (2023) baseline at 68.01% CIFAR-100 accuracy — confirming implementation correctness. Systematic enhancement via increased network depth (3→5 conv blocks), Squeeze-and-Excitation attention, and full Residual Attention Networks.<br><br>
-          Final accuracy: 93.34% on CIFAR-100 — +25.33% over baseline across 100 classes and 60,000 images.</p>
+          <p class="entry-body">Reproduced Yang et al. (2023) baseline at <strong>68.01%</strong> CIFAR-100 accuracy. Systematic enhancement via increased depth (3→5 conv blocks), Squeeze-and-Excitation attention, and Residual Attention Networks.<br><br>
+          Final accuracy: <strong>93.34%</strong> on CIFAR-100 — <strong>+25.33% over baseline</strong> across 100 classes and 60,000 images.</p>
         </div>
 
       </div>
@@ -371,9 +440,9 @@ function renderMission04(body) {
       <aside class="analyst-notes-column">
         <div class="analyst-header">ANALYST NOTES</div>
         <div class="analyst-body">
-          <p>The federated unlearning research — 90% backdoor ASR reduction from 0.95 to 0.098 without full model retraining — has independently attracted the attention of <span class="redacted">DIVISION-9 COUNTERINTELLIGENCE</span>.</p>
-          <p>The agentic framework security audit is methodologically sound and reveals non-intuitive findings (CrewAI becoming <em>less</em> secure in secured mode). Few researchers catch architectural inversions like this.</p>
-          <p>The CARI metric is an original contribution. Introducing a new safety metric while still an undergraduate is not a typical outcome.</p>
+          <p>The federated unlearning work — <strong>90% backdoor ASR reduction</strong> without full model retraining — has independently attracted the attention of <span class="redacted">DIVISION-9 COUNTERINTELLIGENCE</span>.</p>
+          <p>The agentic framework security audit reveals non-intuitive findings (CrewAI becoming <em>less</em> secure in secured mode). Few researchers catch architectural inversions like this.</p>
+          <p>The CARI metric is an <strong>original contribution</strong>. Introducing a new safety metric as an undergraduate is not a typical outcome.</p>
           <p><span class="redacted">Level-5 clearance required to view full operational assessment and recruitment priority score. Contact your assigned Bureau handler directly. Do not let this candidate sign with a competitor.</span></p>
         </div>
       </aside>
@@ -406,16 +475,16 @@ function renderMission05(body) {
 
       <form class="terminal-form" id="contact-form" action="${FORMSPREE_ENDPOINT}" method="POST">
         <div class="form-field">
-          <label class="form-label" for="sender-id">&gt; SENDER_ID:</label>
-          <input class="form-input" type="text" id="sender-id" name="name" required autocomplete="name" placeholder="">
+          <label class="form-label" for="sender-id">&gt; SENDER_ID: <span style="color:var(--color-text-ghost);font-size:9px;font-weight:400;">(your name)</span></label>
+          <input class="form-input" type="text" id="sender-id" name="name" required autocomplete="name" placeholder="Your name">
         </div>
         <div class="form-field">
-          <label class="form-label" for="return-channel">&gt; RETURN_CHANNEL:</label>
-          <input class="form-input" type="email" id="return-channel" name="email" required autocomplete="email" placeholder="">
+          <label class="form-label" for="return-channel">&gt; RETURN_CHANNEL: <span style="color:var(--color-text-ghost);font-size:9px;font-weight:400;">(email)</span></label>
+          <input class="form-input" type="email" id="return-channel" name="email" required autocomplete="email" placeholder="your@email.com">
         </div>
         <div class="form-field">
-          <label class="form-label" for="transmission">&gt; TRANSMISSION:</label>
-          <textarea class="form-textarea" id="transmission" name="message" rows="4" required placeholder=""></textarea>
+          <label class="form-label" for="transmission">&gt; TRANSMISSION: <span style="color:var(--color-text-ghost);font-size:9px;font-weight:400;">(message)</span></label>
+          <textarea class="form-textarea" id="transmission" name="message" rows="4" required placeholder="Write your message here..."></textarea>
         </div>
         <button class="form-submit" type="submit">[ TRANSMIT ]</button>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>

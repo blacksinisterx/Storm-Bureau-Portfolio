@@ -105,7 +105,7 @@ function initProfessionalMode() {
 
   btn.addEventListener('click', () => {
     const isPro = document.body.classList.toggle('professional-mode');
-    btn.textContent = isPro ? 'BUREAU VIEW' : 'STANDARD VIEW';
+    btn.textContent = isPro ? '[ BUREAU MODE ]' : '[ PROFESSIONAL MODE ]';
     btn.setAttribute('aria-pressed', String(isPro));
     localStorage.setItem('bureau-professional', isPro ? 'true' : 'false');
   });
@@ -113,16 +113,19 @@ function initProfessionalMode() {
 
 /* ── DOMContentLoaded ── */
 document.addEventListener('DOMContentLoaded', () => {
-  const isPro = localStorage.getItem('bureau-professional') === 'true';
-  const app   = document.getElementById('app');
-  const btn   = document.getElementById('mode-toggle');
+  const isPro        = localStorage.getItem('bureau-professional') === 'true';
+  const alreadyBooted = sessionStorage.getItem('bureau-booted');
+  const app          = document.getElementById('app');
+  const btn          = document.getElementById('mode-toggle');
 
   if (isPro) {
     document.body.classList.add('professional-mode');
     if (btn) {
-      btn.textContent = 'BUREAU VIEW';
+      btn.textContent = '[ BUREAU MODE ]';
       btn.setAttribute('aria-pressed', 'true');
     }
+  } else {
+    if (btn) btn.textContent = '[ PROFESSIONAL MODE ]';
   }
 
   initParticles();
@@ -133,8 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClock();
   initProfessionalMode();
 
-  if (isPro) {
-    // Skip boot — show interface immediately
+  if (isPro || alreadyBooted) {
     app.style.opacity = '1';
   } else {
     initBoot();

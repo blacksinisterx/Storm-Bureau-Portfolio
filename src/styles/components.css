@@ -113,7 +113,7 @@
    CHARACTER SIDEBAR
 ════════════════════════════════════════ */
 .character-zone {
-  height: 55%;
+  flex: 0 0 52%;
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
@@ -177,20 +177,49 @@
 
 /* ── Dossier stats zone ── */
 .dossier-stats {
-  height: 45%;
+  flex: 1;
+  min-height: 0;
   background: var(--color-surface-1);
   border-top: 0.5px solid var(--color-border-default);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-2);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
+/* ── Download dossier button ── */
+.download-dossier {
+  display: block;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  padding: var(--space-3) var(--space-4);
+  border-top: 0.5px solid var(--color-border-gold);
+  background: var(--color-gold-subtle);
+  transition: var(--transition-color);
+  cursor: none;
+}
+
+.download-dossier:hover {
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--color-gold-light);
+}
+
+.download-dossier:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
 .stats-table {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 5px;
 }
 
 .stat-row {
@@ -201,7 +230,7 @@
 .stat-label {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-text-ghost);
+  color: var(--color-text-muted);
   letter-spacing: 0.08em;
   min-width: 80px;
   text-transform: uppercase;
@@ -210,7 +239,7 @@
 .stat-sep {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-text-ghost);
+  color: var(--color-text-muted);
   margin-right: var(--space-1);
 }
 
@@ -339,7 +368,7 @@
     gap: var(--space-2) var(--space-4);
   }
 
-  .stat-row:nth-child(n+4) { display: none; }
+  .stat-row:nth-child(n+5) { display: none; }
 
   .clearance-section,
   .stats-divider,
@@ -581,9 +610,9 @@
   right: var(--space-4);
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-text-ghost);
-  background: none;
-  border: 0.5px solid var(--color-border-default);
+  color: var(--color-red-light);
+  background: var(--color-red-subtle);
+  border: 0.5px solid var(--color-red-dark);
   border-radius: var(--radius-none);
   padding: var(--space-1) var(--space-3);
   cursor: none;
@@ -594,12 +623,13 @@
 }
 
 .panel-close:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-border-hover);
+  color: #fff;
+  background: var(--color-red);
+  border-color: var(--color-red);
 }
 
 .panel-close:focus-visible {
-  outline: 2px solid var(--color-violet);
+  outline: 2px solid var(--color-red);
   outline-offset: 2px;
 }
 
@@ -679,7 +709,7 @@
   margin-top: var(--space-2);
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--color-text-ghost);
+  color: var(--color-text-muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -747,30 +777,28 @@
 
 /* ── Redacted text mechanic ── */
 .redacted {
-  background: var(--color-text-primary);
+  background: var(--color-text-muted);
   color: transparent;
-  filter: blur(4px);
   user-select: none;
   cursor: pointer;
-  border-radius: 2px;
-  padding: 0 2px;
-  transition: none;
-  position: relative;
+  border-radius: 1px;
+  padding: 1px 4px;
   display: inline;
-  -webkit-clip-path: inset(0 100% 0 0);
-  clip-path: inset(0 100% 0 0);
+  animation: redacted-pulse 2.5s ease-in-out infinite;
+  transition: none;
 }
 
 .redacted:hover {
   background: var(--color-violet-subtle);
   color: var(--color-text-primary);
-  filter: blur(0);
-  -webkit-clip-path: inset(0 0% 0 0);
-  clip-path: inset(0 0% 0 0);
-  transition: clip-path 400ms ease,
-              filter 400ms ease,
-              color 400ms ease,
-              background-color 400ms ease;
+  animation: none;
+  transition: color 300ms ease, background-color 300ms ease;
+  outline: 1px solid var(--color-violet-dark);
+}
+
+@keyframes redacted-pulse {
+  0%, 100% { background: var(--color-text-muted); }
+  50%       { background: var(--color-text-ghost); }
 }
 
 /* ── Skills (Mission 02) ── */
@@ -987,3 +1015,111 @@
 
 .form-status.success { color: var(--color-gold); }
 .form-status.error   { color: var(--color-red); }
+
+/* ── Entry links (GitHub / demo buttons on project entries) ── */
+.entry-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.entry-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.entry-link {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-violet);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0.5px solid var(--color-violet-dark);
+  padding: 2px 6px;
+  border-radius: var(--radius-none);
+  background: var(--color-violet-subtle);
+  transition: var(--transition-color);
+  cursor: none;
+}
+
+.entry-link:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold-dark);
+  background: var(--color-gold-subtle);
+}
+
+.entry-link.private {
+  color: var(--color-text-ghost);
+  border-color: var(--color-border-default);
+  background: transparent;
+  cursor: default;
+}
+
+/* ── Publication status badges ── */
+.pub-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-none);
+  border: 0.5px solid;
+  flex-shrink: 0;
+}
+
+.pub-badge.review {
+  color: var(--color-gold);
+  border-color: var(--color-gold-dark);
+  background: var(--color-gold-subtle);
+}
+
+.pub-badge.independent {
+  color: var(--color-text-muted);
+  border-color: var(--color-border-default);
+  background: transparent;
+}
+
+/* ── Profile highlights row (Mission 01) ── */
+.profile-highlights {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-4) 0;
+  border-top: 0.5px solid var(--color-border-default);
+  border-bottom: 0.5px solid var(--color-border-default);
+  margin: var(--space-4) 0;
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.highlight-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.highlight-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-text-ghost);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Mobile: hide download dossier in horizontal sidebar ── */
+@media (max-width: 900px) {
+  .download-dossier { display: none; }
+}
