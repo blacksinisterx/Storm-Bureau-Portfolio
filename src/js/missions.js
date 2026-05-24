@@ -222,8 +222,7 @@ function renderMission03(body) {
           <div class="entry-header">
             <span class="entry-name">DetectifAI — Intelligent Surveillance Platform</span>
             <span class="entry-links">
-              <a href="https://github.com/blacksinisterx/DetectifAI-FYP-Local" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
-              <span class="entry-link private">[FYP — Private]</span>
+              <span class="entry-link private">[FYP — Private Repo]</span>
             </span>
           </div>
           <div class="entry-meta">
@@ -245,6 +244,9 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">Secure Multi-Tenant Agentic RAG System</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Multi-Tenant-Agentic-RAG-System" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
@@ -260,6 +262,9 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">LLM-Driven Disaster Response — Multi-Agent Simulation</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/CrisSim-Multi-Agent-Simulation" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
@@ -309,8 +314,16 @@ function renderMission03(body) {
             <a href="https://github.com/blacksinisterx/Agentic-OCR" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
             — VLM-powered agent pipeline for structured document extraction.<br><br>
             <strong>Flight Delay Prediction</strong>
-            <a href="https://github.com/blacksinisterx/Parallel-Distributed-Computing-Project" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
-            — <strong>96% accuracy</strong> ML pipeline for aviation delay classification.
+            — <strong>96% accuracy</strong> ML pipeline for aviation delay classification.<br><br>
+            <strong>Virtual Painter</strong>
+            <a href="https://github.com/blacksinisterx/Virtual-Painter" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — Real-time gesture-controlled drawing tool using MediaPipe hand tracking and OpenCV.<br><br>
+            <strong>FAQ Chatbot</strong>
+            <a href="https://github.com/blacksinisterx/FAQ-Chatbot" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — NLP-based FAQ retrieval chatbot using semantic similarity and transformer embeddings.<br><br>
+            <strong>GANs &amp; VAEs</strong>
+            <a href="https://github.com/blacksinisterx/Generative-AI-Assignment-2-GANs-VAEs" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            — Generative modeling pipeline covering signature synthesis and image generation via GANs and Variational Autoencoders.
           </p>
         </div>
       </div>
@@ -377,7 +390,6 @@ function renderMission04(body) {
           <div class="entry-header">
             <span class="entry-name">Multi-Turn AI Safety Benchmarking Framework</span>
             <span class="entry-links">
-              <a href="https://github.com/blacksinisterx/AI-for-Bias-and-Safety" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
               <span class="pub-badge independent">Independent Research</span>
             </span>
           </div>
