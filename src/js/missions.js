@@ -284,6 +284,9 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">Agentic Airspace Copilot</span>
+            <span class="entry-links">
+              <a href="https://github.com/sincera315/Assignment3_Agentic_AI_N8N" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025</span>
