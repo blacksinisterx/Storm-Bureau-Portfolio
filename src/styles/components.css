@@ -1092,6 +1092,7 @@
 /* ── Profile highlights row (Mission 01) ── */
 .profile-highlights {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-8);
   padding: var(--space-4) 0;
   border-top: 0.5px solid var(--color-border-default);
