@@ -225,6 +225,9 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">DetectifAI — Intelligent Surveillance Platform</span>
+            <span class="entry-links">
+              <a href="https://drive.google.com/file/d/1ZpO-nzMJUw8zg00oiZCB-ZGMa06_vxou/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
+            </span>
           </div>
           <div class="entry-meta">
             <span>2025 – 2026</span>
