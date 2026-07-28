@@ -38,7 +38,7 @@ function renderMission01(body) {
               <span class="highlight-label">Dean's List</span>
             </div>
             <div class="highlight-item">
-              <span class="highlight-value">Sem 8</span>
+              <span class="highlight-value">1×</span>
               <span class="highlight-label">Rector's List</span>
             </div>
             <div class="highlight-item">
