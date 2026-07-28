@@ -30,7 +30,7 @@ function renderMission01(body) {
           </p>
           <div class="profile-highlights">
             <div class="highlight-item">
-              <span class="highlight-value">3.57</span>
+              <span class="highlight-value">3.62</span>
               <span class="highlight-label">CGPA / 4.0</span>
             </div>
             <div class="highlight-item">
@@ -43,7 +43,7 @@ function renderMission01(body) {
             </div>
           </div>
           <p class="entry-body" style="margin-top:var(--space-4);">
-            Semesters on Dean's List: 1st, 2nd, 4th, 6th, 7th.
+            Semesters on Dean's List: 1st, 2nd, 4th, 6th, 7th. Rector's List: 8th semester.
             Security clearance assessment complete — no known alignment risks detected.
           </p>
         </div>
@@ -221,9 +221,6 @@ function renderMission03(body) {
         <div class="panel-entry">
           <div class="entry-header">
             <span class="entry-name">DetectifAI — Intelligent Surveillance Platform</span>
-            <span class="entry-links">
-              <span class="entry-link private">[FYP — Private Repo]</span>
-            </span>
           </div>
           <div class="entry-meta">
             <span>2025 – 2026</span>

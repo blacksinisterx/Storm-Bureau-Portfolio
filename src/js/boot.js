@@ -77,54 +77,54 @@ export function initBoot() {
     if (e.key === 'Escape') skip();
   });
 
-  // Show skip button at 2s
+  // Show skip button at 1.2s
   setTimeout(() => {
     gsap.to(skipBtn, { opacity: 1, duration: 0.2 });
-  }, 2000);
+  }, 1200);
 
   runSequence(linesContainer, progressContainer, progressBar, showMain);
 }
 
 async function runSequence(lines, progressContainer, progressBar, onComplete) {
   // Line 1
-  await pause(200);
+  await pause(100);
   if (skipExecuted) return;
-  await typeText(lines, 'BUREAU OF TALENT ACQUISITION', '--color-text-muted', 40);
-  await pause(300);
+  await typeText(lines, 'BUREAU OF TALENT ACQUISITION', '--color-text-muted', 20);
+  await pause(150);
   if (skipExecuted) return;
 
   // Line 2
-  await typeText(lines, 'CLASSIFIED FEED INTERCEPTED', '--color-red', 40);
-  await pause(200);
+  await typeText(lines, 'CLASSIFIED FEED INTERCEPTED', '--color-red', 20);
+  await pause(100);
   if (skipExecuted) return;
 
   // Line 3
-  await typeText(lines, 'VERIFYING CLEARANCE...', '--color-text-ghost', 40);
-  await pause(400);
+  await typeText(lines, 'VERIFYING CLEARANCE...', '--color-text-ghost', 20);
+  await pause(200);
   if (skipExecuted) return;
 
   // Scan line sweep
   const scanEl = document.createElement('div');
   scanEl.className = 'boot-scan-line';
   document.getElementById('boot-screen').appendChild(scanEl);
-  gsap.fromTo(scanEl, { top: 0 }, { top: '100vh', duration: 0.6, ease: 'none', onComplete: () => scanEl.remove() });
-  await pause(700);
+  gsap.fromTo(scanEl, { top: 0 }, { top: '100vh', duration: 0.35, ease: 'none', onComplete: () => scanEl.remove() });
+  await pause(350);
   if (skipExecuted) return;
 
   // Line 4
-  await typeText(lines, 'CLEARANCE GRANTED', '--color-gold', 40);
-  await pause(500);
+  await typeText(lines, 'CLEARANCE GRANTED', '--color-gold', 20);
+  await pause(250);
   if (skipExecuted) return;
 
   // Line 5
-  await typeText(lines, 'LOADING SUBJECT FILE...', '--color-text-muted', 40);
-  await pause(200);
+  await typeText(lines, 'LOADING SUBJECT FILE...', '--color-text-muted', 20);
+  await pause(100);
   if (skipExecuted) return;
 
   // Progress bar
   progressContainer.style.display = 'block';
 
-  // Animate progress 0→100% over 1200ms
+  // Animate progress 0→100% over 700ms
   // Use gsap to tween a proxy object so we can fire callbacks at %
   const proxy = { v: 0 };
   const milestones = [
@@ -137,7 +137,7 @@ async function runSequence(lines, progressContainer, progressBar, onComplete) {
   await new Promise(resolve => {
     gsap.to(proxy, {
       v: 100,
-      duration: 1.2,
+      duration: 0.7,
       ease: 'power1.in',
       onUpdate() {
         if (skipExecuted) return;
@@ -159,7 +159,7 @@ async function runSequence(lines, progressContainer, progressBar, onComplete) {
   });
 
   if (skipExecuted) return;
-  await pause(300);
+  await pause(150);
 
   // Name slam
   const nameEl = document.createElement('div');
@@ -179,44 +179,44 @@ async function runSequence(lines, progressContainer, progressBar, onComplete) {
   }
 
   // Subtitle
-  await pause(400);
+  await pause(200);
   if (skipExecuted) return;
 
   const subtitleEl = document.createElement('div');
   subtitleEl.className = 'boot-subtitle';
   subtitleEl.textContent = 'BUREAU FILE INITIATED — CLEARANCE LEVEL: MAXIMUM';
   document.getElementById('boot-screen').appendChild(subtitleEl);
-  gsap.to(subtitleEl, { opacity: 1, duration: 0.4 });
+  gsap.to(subtitleEl, { opacity: 1, duration: 0.25 });
 
   // Hold
-  await pause(1000);
+  await pause(500);
   if (skipExecuted) return;
 
   // Shatter
   const allLines = Array.from(lines.querySelectorAll('.boot-line'));
 
-  gsap.to(nameEl,     { scale: 1.2, opacity: 0, duration: 0.3 });
-  gsap.to(subtitleEl, { opacity: 0, duration: 0.2 });
-  gsap.to(progressBar, { scaleX: 0, duration: 0.2, transformOrigin: 'center' });
+  gsap.to(nameEl,     { scale: 1.2, opacity: 0, duration: 0.2 });
+  gsap.to(subtitleEl, { opacity: 0, duration: 0.15 });
+  gsap.to(progressBar, { scaleX: 0, duration: 0.15, transformOrigin: 'center' });
 
   allLines.forEach((line, i) => {
-    gsap.to(line, { y: '-100vh', opacity: 0, duration: 0.4, delay: i * 0.05 });
+    gsap.to(line, { y: '-100vh', opacity: 0, duration: 0.25, delay: i * 0.03 });
   });
 
-  // Glitch flash at 200ms
-  await pause(200);
+  // Glitch flash at 100ms
+  await pause(100);
   if (skipExecuted) return;
   document.body.classList.add('glitch');
   setTimeout(() => document.body.classList.remove('glitch'), 80);
 
-  await pause(500);
+  await pause(250);
   if (skipExecuted) return;
 
   // Boot screen fade out → main in
   const bootScreen = document.getElementById('boot-screen');
   gsap.to(bootScreen, {
     opacity: 0,
-    duration: 0.3,
+    duration: 0.2,
     onComplete: () => {
       bootScreen.style.display = 'none';
       const app = document.getElementById('app');
