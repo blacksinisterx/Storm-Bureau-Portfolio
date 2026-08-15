@@ -299,6 +299,97 @@ function renderMission03(body) {
           <p class="entry-body"><strong>Live flight anomaly detection</strong> with real-time data via OpenSky API. CrewAI/LangGraph orchestration with MCP tool integration. Snapshot caching and graceful API fallback implemented for operational resilience. Delivered comprehensive technical report with full evaluation.</p>
         </div>
 
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">Exploit-Path Tracer — AI Security Agent</span>
+            <span class="entry-links">
+              <a href="https://exploit-path-tracer.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
+              <a href="https://github.com/blacksinisterx/Exploit-Path-Tracer" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">Semgrep</span>
+            <span class="tag-badge">AST Analysis</span>
+            <span class="tag-badge">LangGraph</span>
+            <span class="tag-badge">Next.js</span>
+            <span class="tag-badge">Supabase</span>
+          </div>
+          <p class="entry-body">Traces real multi-hop taint paths through an uploaded codebase — <strong>Semgrep</strong> anchors source/sink points, a custom Python AST tool builds the cross-function call graph, and an LLM reasons hop-by-hop over the real source to tell a genuine sanitizer from a cosmetic no-op. Confirmed findings get an auto-drafted PoC and fix diff. Scans run as on-demand GitHub Actions jobs against uploaded repos.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">Deposition Contradiction Finder — AI Litigation-Prep Agent</span>
+            <span class="entry-links">
+              <a href="https://deposition-contradiction-finder.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
+              <a href="https://github.com/blacksinisterx/Deposition-Contradiction-Finder" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">LLM Agents</span>
+            <span class="tag-badge">Next.js</span>
+            <span class="tag-badge">Supabase</span>
+            <span class="tag-badge">Groq</span>
+          </div>
+          <p class="entry-body">Ingests multiple witness depositions from the same case, builds per-witness timelines, and cross-references statements to flag contradictions backed by exact page/line citations. A deterministic regex parser anchors every citation to the real transcript so the LLM can never invent one; a separate cross-reference pass tells a genuine contradiction apart from statements that only sound alike.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">Fact-Check Overlay — Chrome Extension</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Fact-Checker" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">Manifest V3</span>
+            <span class="tag-badge">Groq</span>
+            <span class="tag-badge">Tavily</span>
+            <span class="tag-badge">$0 Cost</span>
+          </div>
+          <p class="entry-body">Select text on any page, right-click "Fact-check this," and an agent searches the web and shows a sourced verdict badge inline. Genuinely contested claims get both perspectives with their own sources instead of a forced single answer. No backend, no build step — one Tavily search plus one Groq call per check, entirely client-side.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">Clickbait Decoder — Chrome Extension</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Clickbait-Decoder" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">Manifest V3</span>
+            <span class="tag-badge">Groq Llama 3.3 70B</span>
+            <span class="tag-badge">$0 Cost</span>
+          </div>
+          <p class="entry-body">Highlight a sensational headline, right-click, and get it rewritten in plain language with its manipulation tactic named and scored 0–100. Six files of vanilla JavaScript, one LLM call per decode, strict JSON output at temperature 0 — no backend, no framework, no dependencies.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
+            <span class="entry-name">AI Slop Blocker — Chrome Extension</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Ai-Slop-Blocker" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">Manifest V3</span>
+            <span class="tag-badge">Groq Vision</span>
+            <span class="tag-badge">$0 Cost</span>
+          </div>
+          <p class="entry-body">Removes AI-generated posts and reels from Instagram feeds automatically. Tier 1 catches Instagram's own "Made with AI" labels for free with no API call; opt-in Tier 2 sends unlabeled thumbnails to a free Groq vision model. No backend, no build step, no dependencies — a MutationObserver and one content script.</p>
+        </div>
+
         <div class="panel-entry last">
           <div class="entry-header">
             <span class="entry-name">Additional Engineering Operations</span>
