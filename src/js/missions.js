@@ -301,11 +301,28 @@ function renderMission03(body) {
 
         <div class="panel-entry">
           <div class="entry-header">
+            <span class="entry-name">AI Video Narrator</span>
+            <span class="entry-links">
+              <a href="https://github.com/blacksinisterx/Ai-Video-Narrator" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">Kokoro TTS</span>
+            <span class="tag-badge">ffmpeg.wasm</span>
+            <span class="tag-badge">Web Worker</span>
+            <span class="tag-badge">React</span>
+          </div>
+          <p class="entry-body">Paste a script, drop in a video, get back a narrated video with burned-in captions — entirely local, no backend, no API keys. Kokoro TTS runs in-browser via WASM inside a Web Worker so synthesis never freezes the UI; timestamped script sections anchor narration to real timing instead of drifting; ffmpeg.wasm burns word-wrapped captions and swaps the audio track client-side.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
             <span class="entry-name">Aura — AI UX Auditor</span>
             <span class="entry-links">
               <a href="https://ai-ux-auditor-inky.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Ai-UX-Auditor" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
-              <a href="/assets/demo/ai-ux-auditor-demo.mp4" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
@@ -322,30 +339,10 @@ function renderMission03(body) {
 
         <div class="panel-entry">
           <div class="entry-header">
-            <span class="entry-name">AI Video Narrator</span>
-            <span class="entry-links">
-              <a href="https://github.com/blacksinisterx/Ai-Video-Narrator" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
-              <a href="/assets/demo/ai-video-narrator-demo.webm" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
-            </span>
-          </div>
-          <div class="entry-meta">
-            <span>2026</span>
-            <span class="meta-sep">·</span>
-            <span class="tag-badge">Kokoro TTS</span>
-            <span class="tag-badge">ffmpeg.wasm</span>
-            <span class="tag-badge">Web Worker</span>
-            <span class="tag-badge">React</span>
-          </div>
-          <p class="entry-body">Paste a script, drop in a video, get back a narrated video with burned-in captions — entirely local, no backend, no API keys. Kokoro TTS runs in-browser via WASM inside a Web Worker so synthesis never freezes the UI; timestamped script sections anchor narration to real timing instead of drifting; ffmpeg.wasm burns word-wrapped captions and swaps the audio track client-side.</p>
-        </div>
-
-        <div class="panel-entry">
-          <div class="entry-header">
             <span class="entry-name">Exploit-Path Tracer — AI Security Agent</span>
             <span class="entry-links">
               <a href="https://exploit-path-tracer.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Exploit-Path-Tracer" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
-              <a href="/assets/demo/exploit-path-tracer-demo.mp4" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
