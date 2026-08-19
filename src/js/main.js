@@ -10,6 +10,7 @@ import { initAnimations } from './animations.js';
 import { initCharacter } from './character.js';
 import { initMissions } from './missions.js';
 import { initBoot } from './boot.js';
+import { initResume } from './resume.js';
 
 /* ── Custom cursor ── */
 function initCursor() {
@@ -135,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursor();
   initClock();
   initProfessionalMode();
+  initResume();
 
   if (isPro || alreadyBooted) {
     app.style.opacity = '1';

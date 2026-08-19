@@ -159,10 +159,10 @@
         </div>
       </div>
 
-      <a href="/resume.pdf"
-         class="download-dossier"
-         download="Aiza-Ali-Resume.pdf"
-         aria-label="Download resume PDF">[ DOWNLOAD RESUME — PDF ]</a>
+      <button class="download-dossier"
+              id="resume-trigger"
+              aria-label="Choose a resume to download"
+              aria-haspopup="dialog">[ DOWNLOAD RESUME — PDF ]</button>
 
     </aside>
 
@@ -331,6 +331,45 @@
     <!-- BOARD OVERLAY -->
     <div class="board-overlay"
          id="board-overlay"
+         aria-hidden="true"
+         role="presentation"></div>
+
+    <!-- RESUME MODAL -->
+    <div class="resume-modal"
+         id="resume-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Select a resume to download"
+         aria-hidden="true">
+      <div class="resume-modal-header">
+        <span class="resume-modal-title">SELECT DOSSIER VARIANT</span>
+        <button class="resume-modal-close" id="resume-modal-close" aria-label="Close">[ × ]</button>
+      </div>
+      <div class="resume-modal-body">
+        <a class="resume-option"
+           href="/resume/Aiza_Ali_AI_ML_Engineer.pdf"
+           download="Aiza-Ali-AI-ML-Engineer-Resume.pdf">
+          <span class="resume-option-title">AI / ML Engineer</span>
+          <span class="resume-option-action">[ DOWNLOAD ↓ ]</span>
+        </a>
+        <a class="resume-option"
+           href="/resume/Aiza_Ali_Generative_AI_Engineer.pdf"
+           download="Aiza-Ali-Generative-AI-Engineer-Resume.pdf">
+          <span class="resume-option-title">Generative AI Engineer</span>
+          <span class="resume-option-action">[ DOWNLOAD ↓ ]</span>
+        </a>
+        <a class="resume-option"
+           href="/resume/Aiza_Ali_Automation_AI_Engineer.pdf"
+           download="Aiza-Ali-Automation-AI-Engineer-Resume.pdf">
+          <span class="resume-option-title">Automation AI Engineer</span>
+          <span class="resume-option-action">[ DOWNLOAD ↓ ]</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- RESUME OVERLAY -->
+    <div class="board-overlay"
+         id="resume-overlay"
          aria-hidden="true"
          role="presentation"></div>
 
