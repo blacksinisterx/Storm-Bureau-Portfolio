@@ -305,6 +305,7 @@ function renderMission03(body) {
             <span class="entry-links">
               <a href="https://exploit-path-tracer.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Exploit-Path-Tracer" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="/assets/demo/exploit-path-tracer-demo.mp4" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
