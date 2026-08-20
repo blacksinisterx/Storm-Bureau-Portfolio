@@ -323,6 +323,7 @@ function renderMission03(body) {
             <span class="entry-links">
               <a href="https://ai-ux-auditor-inky.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Ai-UX-Auditor" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="https://drive.google.com/file/d/1NtTc7rYmht7TCY-wgAT7QoD8B-AOSIUC/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
@@ -343,6 +344,7 @@ function renderMission03(body) {
             <span class="entry-links">
               <a href="https://exploit-path-tracer.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Exploit-Path-Tracer" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="https://drive.google.com/file/d/1NzR4yL50rjf30r57wbeQ_zxe80S8z9vu/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
@@ -363,6 +365,7 @@ function renderMission03(body) {
             <span class="entry-links">
               <a href="https://deposition-contradiction-finder.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
               <a href="https://github.com/blacksinisterx/Deposition-Contradiction-Finder" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="https://drive.google.com/file/d/1tC7d5pkKdwO72XPcNAfZ__udmluTmhdJ/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
