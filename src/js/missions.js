@@ -403,6 +403,7 @@ function renderMission03(body) {
             <span class="entry-name">Fact-Check Overlay — Chrome Extension</span>
             <span class="entry-links">
               <a href="https://github.com/blacksinisterx/Fact-Checker" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="https://drive.google.com/file/d/1dEdG7vmwYLYlojp5ijZsR5eUsWT_UGr9/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
@@ -421,13 +422,14 @@ function renderMission03(body) {
             <span class="entry-name">Clickbait Decoder — Chrome Extension</span>
             <span class="entry-links">
               <a href="https://github.com/blacksinisterx/Clickbait-Decoder" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+              <a href="https://drive.google.com/file/d/1o86nbd2A7Hz69vFFMEi7uIRD3DlrhjAj/view?usp=sharing" class="entry-link" target="_blank" rel="noopener noreferrer">[Demo Video ↗]</a>
             </span>
           </div>
           <div class="entry-meta">
             <span>2026</span>
             <span class="meta-sep">·</span>
             <span class="tag-badge">Manifest V3</span>
-            <span class="tag-badge">Groq Llama 3.3 70B</span>
+            <span class="tag-badge">Groq gpt-oss-120b</span>
             <span class="tag-badge">$0 Cost</span>
           </div>
           <p class="entry-body">Highlight a sensational headline, right-click, and get it rewritten in plain language with its manipulation tactic named and scored 0–100. Six files of vanilla JavaScript, one LLM call per decode, strict JSON output at temperature 0 — no backend, no framework, no dependencies.</p>
