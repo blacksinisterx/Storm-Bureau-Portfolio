@@ -342,6 +342,25 @@ function renderMission03(body) {
 
         <div class="panel-entry">
           <div class="entry-header">
+            <span class="entry-name">ToolSuite — Privacy-First File &amp; Media Toolbox</span>
+            <span class="entry-links">
+              <a href="https://multitoolsuite.vercel.app/" class="entry-link" target="_blank" rel="noopener noreferrer">[Live App ↗]</a>
+              <a href="https://github.com/blacksinisterx/toolsuite" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+            </span>
+          </div>
+          <div class="entry-meta">
+            <span>2026</span>
+            <span class="meta-sep">·</span>
+            <span class="tag-badge">React</span>
+            <span class="tag-badge">ffmpeg.wasm</span>
+            <span class="tag-badge">pdf-lib</span>
+            <span class="tag-badge">Vercel</span>
+          </div>
+          <p class="entry-body">91 real tools across PDF, image, video, audio, developer, and text utilities — every one runs <strong>entirely client-side</strong>, no file ever leaves the browser. The one exception is LaTeX compilation, sandboxed behind a rate-limited serverless function since no maintained WASM LaTeX compiler exists. Real WCAG contrast math, real dominant-color extraction, real EPUB spec compliance — not stubs standing in for the real thing.</p>
+        </div>
+
+        <div class="panel-entry">
+          <div class="entry-header">
             <span class="entry-name">AI Video Narrator</span>
             <span class="entry-links">
               <a href="https://github.com/blacksinisterx/Ai-Video-Narrator" class="entry-link" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
