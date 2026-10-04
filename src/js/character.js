@@ -39,10 +39,21 @@ function swapCharacter(state) {
   }, 160);
 }
 
+// Ambient loop: idle -> blink, and now and then a glance (look). Runs whether or not a
+// panel is open, so deep-linked pages (/projects ...) stay alive too.
 function scheduleBlink() {
   const delay = 3000 + Math.random() * 4000;
   blinkTimer = setTimeout(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (currentState === 'idle') {
+      if (!reduced && Math.random() < 0.4) {
+        setCharacterState('look');
+        setTimeout(() => {
+          if (currentState === 'look') setCharacterState('idle');
+          scheduleBlink();
+        }, 1400);
+        return;
+      }
       swapCharacter('blink');
       setTimeout(() => {
         if (currentState === 'idle') swapCharacter('idle');

@@ -162,7 +162,7 @@ function openPanel(missionId, card, { instant = false, expand = null } = {}) {
   const chevron = card.querySelector('.card-chevron');
   if (chevron) chevron.textContent = '↓';
 
-  setCharacterState('focus');
+  // character keeps its idle/blink/look loop while a panel is open (no locked 'focus' pose)
 
   // Populate header
   panel.querySelector('.panel-mission-code').textContent  = mission.code;
