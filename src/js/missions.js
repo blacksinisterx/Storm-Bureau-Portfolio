@@ -292,6 +292,10 @@ export function initMissions() {
     });
   });
 
+  // Pointer over the open panel: the character glances over, like it does over a card
+  panel.addEventListener('mouseenter', () => setCharacterState('look'));
+  panel.addEventListener('mouseleave', () => setCharacterState('idle'));
+
   // Deep link: /about, /projects/<slug>, ... open straight into the matching panel
   const route = routeFor(location.pathname);
   if (route) openPanel(route.id, document.getElementById(`card-${route.id}`), { instant: true, expand: route.expand });

@@ -49,7 +49,8 @@ function scheduleBlink() {
       if (!reduced && Math.random() < 0.4) {
         setCharacterState('look');
         setTimeout(() => {
-          if (currentState === 'look') setCharacterState('idle');
+          // don't cancel a hover-driven look
+          if (currentState === 'look' && !document.querySelector('.mission-card:hover, .mission-panel:hover')) setCharacterState('idle');
           scheduleBlink();
         }, 1400);
         return;
