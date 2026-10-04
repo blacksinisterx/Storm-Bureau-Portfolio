@@ -5,12 +5,12 @@ import { readdirSync, unlinkSync } from 'node:fs';
 
 const jobs = [
   ['public/assets/character', { width: 640 }],
-  ['public/assets/scenes', { width: 1000 }],
+  ['public/assets/scenes', { width: 1254 }],
 ];
 for (const [dir, resize] of jobs) {
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.png'))) {
     const out = `${dir}/${f.replace('.png', '.webp')}`;
-    const info = await sharp(`${dir}/${f}`).resize(resize).webp({ quality: 82 }).toFile(out);
+    const info = await sharp(`${dir}/${f}`).resize(resize).webp({ quality: 84 }).toFile(out);
     console.log(out, info.width + 'x' + info.height, Math.round(info.size / 1024) + ' KB');
     unlinkSync(`${dir}/${f}`);
   }
