@@ -1,8 +1,8 @@
 const IMAGES = {
-  idle:  '/assets/character/storm-idle.png',
-  look:  '/assets/character/storm-look.png',
-  blink: '/assets/character/storm-blink.png',
-  focus: '/assets/character/storm-focus.png',
+  idle:  '/assets/character/storm-idle.webp',
+  look:  '/assets/character/storm-look.webp',
+  blink: '/assets/character/storm-blink.webp',
+  focus: '/assets/character/storm-focus.webp',
 };
 
 let currentState = 'idle';
