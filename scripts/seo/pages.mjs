@@ -490,8 +490,15 @@ Sitemap: ${siteUrl()}/sitemap.xml
 
 /* ── homepage injections (index.html markers) ────────── */
 
+// Google Search Console ownership tag. Home page only; must stay for verification to persist.
+const GSC_VERIFICATION = '1x2IwaBqlCXGgQQxAVJX18MKGAah9STGOULBVoJti9s';
+
 export function homeHead() {
-  return headTags({ title: SITE.title, description: SITE.description, path: '/', jsonld: homeJsonLd() });
+  return (
+    `<meta name="google-site-verification" content="${GSC_VERIFICATION}">
+  ` +
+    headTags({ title: SITE.title, description: SITE.description, path: '/', jsonld: homeJsonLd() })
+  );
 }
 
 // Real, visible links to every important page. Styled to blend into the

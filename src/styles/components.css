@@ -1217,12 +1217,54 @@
   .download-dossier { display: none; }
 }
 
-/* ── Dossier index: real links to every crawlable page ── */
+/* ── Mobile top bar + sidebar strip (<=900px) ── */
+@media (max-width: 900px) {
+  .top-bar { padding: 0 var(--space-4); gap: var(--space-3); }
+  .top-bar-left { min-width: 0; }
+  .bureau-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-bar-right { flex-shrink: 0; gap: var(--space-3); }
+  .mode-toggle { white-space: nowrap; }
+  .character-zone { flex: 0 0 80px; }  /* base rule's 52% basis beat width:80px */
+
+  /* strip: avatar | 3 key facts | links, on one 80px row */
+  .dossier-stats { flex-direction: row; align-items: center; gap: var(--space-3); min-width: 0; }
+  .stats-table { flex-direction: column; flex-wrap: nowrap; gap: 3px; min-width: 0; }
+  .stat-row { display: none; min-width: 0; }
+  .stat-row:nth-child(1),
+  .stat-row:nth-child(3),
+  .stat-row:nth-child(5) { display: flex; }
+  .stat-label { min-width: 56px; }
+  .stat-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .social-links { flex-shrink: 0; margin-left: auto; padding: 0 0 0 var(--space-3); }
+}
+@media (max-width: 700px) {
+  .live-clock { display: none; }
+}
+@media (max-width: 560px) {
+  .social-links { flex-direction: column; gap: 2px; }
+  .social-link { min-height: 22px; padding: 0 var(--space-2); }
+  .stat-sep { display: none; }
+}
+@media (max-width: 420px) {
+  .bureau-name { display: none; }
+  .mode-toggle { padding: var(--space-1) var(--space-2); }
+}
+
+/* ── Dossier index: real links to every crawlable page ──
+   Stretches to the bottom of the board so there is no dead space under the cards. */
+.mission-board { display: flex; flex-direction: column; }
+.mission-grid { flex-shrink: 0; }
 .file-index {
-  margin-top: var(--space-8);
+  flex: 1 0 auto;
+  margin-top: var(--space-4);
   padding: var(--space-5) var(--space-6);
-  border: 1px solid var(--color-border-default);
+  border: 0.5px solid var(--color-border-default);
   background: var(--color-surface-1);
+}
+/* desktop: the board sits 280px right of the sidebar edge (gutter); run the index back to the sidebar */
+@media (min-width: 901px) {
+  .mission-board { margin-left: 0; padding-left: calc(280px + var(--space-8)); } /* same card position, board now starts at the sidebar edge */
+  .file-index { margin-left: -280px; }
 }
 .file-index-title {
   font-family: var(--font-mono);
@@ -1238,9 +1280,6 @@
   margin: 0 0 var(--space-4);
 }
 .file-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1248,8 +1287,17 @@
   font-size: 11px;
   letter-spacing: 0.04em;
 }
-.file-index-cases { margin-top: var(--space-3) !important; padding-top: var(--space-3) !important; border-top: 1px solid var(--color-border-default); }
-.file-index a { color: var(--color-violet); text-decoration: none; }
+.file-index-main { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.file-index-cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4) !important;
+  padding-top: var(--space-4) !important;
+  border-top: 0.5px solid var(--color-border-default);
+}
+.file-index a { color: var(--color-violet); text-decoration: none; cursor: none; }
 .file-index a:hover { color: var(--color-gold-light); }
 .file-index a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 .file-index-cases a { color: var(--color-text-muted); }
+.file-index-cases a:hover { color: var(--color-gold-light); }
