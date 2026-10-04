@@ -162,7 +162,7 @@ function openPanel(missionId, card, { instant = false, expand = null } = {}) {
   const chevron = card.querySelector('.card-chevron');
   if (chevron) chevron.textContent = '↓';
 
-  // character keeps its idle/blink/look loop while a panel is open (no locked 'focus' pose)
+  setCharacterState('focus');
 
   // Populate header
   panel.querySelector('.panel-mission-code').textContent  = mission.code;
@@ -294,7 +294,7 @@ export function initMissions() {
 
   // Pointer over the open panel: the character glances over, like it does over a card
   panel.addEventListener('mouseenter', () => setCharacterState('look'));
-  panel.addEventListener('mouseleave', () => setCharacterState('idle'));
+  panel.addEventListener('mouseleave', () => setCharacterState('base'));
 
   // Deep link: /about, /projects/<slug>, ... open straight into the matching panel
   const route = routeFor(location.pathname);

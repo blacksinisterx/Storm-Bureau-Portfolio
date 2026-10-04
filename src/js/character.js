@@ -12,7 +12,11 @@ let wrapper = null;
 function swapCharacter(state) {
   if (!wrapper) return;
 
-  const existing = wrapper.querySelector('.character-img');
+  // A swap can start while the previous one is still fading (hover then focus within 160ms):
+  // drop any stale images so only the current one is faded out, and nothing piles up.
+  const all = wrapper.querySelectorAll('.character-img');
+  all.forEach((img, i) => { if (i < all.length - 1) img.remove(); });
+  const existing = all[all.length - 1];
   if (!existing) return;
 
   const next = new Image();
@@ -39,36 +43,46 @@ function swapCharacter(state) {
   }, 160);
 }
 
-// Ambient loop: idle -> blink, and now and then a glance (look). Runs whether or not a
-// panel is open, so deep-linked pages (/projects ...) stay alive too.
+// Two resting poses: 'idle' (board) and 'focus' (a panel is open). 'look' is a glance
+// that always falls back to the resting pose. 'base' means "return to the resting pose".
+let baseState = 'idle';
+
+const hovering = () => document.querySelector('.mission-card:hover, .mission-panel:hover');
+
+// Ambient loop: blink while idle, a glance now and then in either pose. Keeps running
+// with a panel open, so deep-linked pages stay alive too.
 function scheduleBlink() {
   const delay = 3000 + Math.random() * 4000;
   blinkTimer = setTimeout(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (currentState === 'idle') {
-      if (!reduced && Math.random() < 0.4) {
+    if (currentState === baseState) {
+      const glance = baseState === 'focus' || Math.random() < 0.4; // no blink art for the focus pose
+      if (glance && !reduced) {
         setCharacterState('look');
         setTimeout(() => {
-          // don't cancel a hover-driven look
-          if (currentState === 'look' && !document.querySelector('.mission-card:hover, .mission-panel:hover')) setCharacterState('idle');
+          if (currentState === 'look' && !hovering()) setCharacterState('base'); // keep a hover-driven look
           scheduleBlink();
         }, 1400);
         return;
       }
-      swapCharacter('blink');
-      setTimeout(() => {
-        if (currentState === 'idle') swapCharacter('idle');
-        scheduleBlink();
-      }, 150);
-    } else {
-      scheduleBlink();
+      if (baseState === 'idle') {
+        swapCharacter('blink');
+        setTimeout(() => {
+          if (currentState === 'idle') swapCharacter('idle');
+          scheduleBlink();
+        }, 150);
+        return;
+      }
     }
+    scheduleBlink();
   }, delay);
 }
 
 export function setCharacterState(state) {
-  if (state === currentState) return;
   if (state === 'blink') return; // blink is internal only
+  if (state === 'idle' || state === 'focus') baseState = state;
+  if (state === 'base') state = baseState;
+  if (state === currentState) return;
   currentState = state;
   swapCharacter(state);
 }
