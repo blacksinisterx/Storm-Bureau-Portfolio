@@ -6,7 +6,7 @@ Audit of the site **before** the `seo/foundation` work, and what was done about 
 
 | # | Problem (before) | Why it hurts | Fix |
 |---|---|---|---|
-| 1 | One URL. All content (projects, research, skills) was rendered by JavaScript into panels on click. | Google indexes pages, not click states. "Exploit-Path Tracer", "DetectifAI" etc. had no page to rank. | Build-time prerender of `/about`, `/projects`, `/projects/<slug>`, `/research`, `/research/<slug>` from one data file. |
+| 1 | One URL. All content (projects, research, skills) was rendered by JavaScript into panels on click. | Google indexes pages, not click states. "Exploit-Path Tracer", "DetectifAI" etc. had no page to rank. | Build-time prerender: `/about`, `/skills`, `/projects`, `/research`, `/contact` and one URL per project/study (`/projects/<slug>`, `/research/<slug>`). Each URL is the real interactive site with the matching panel open and its content already in the HTML. |
 | 2 | `vercel.json` rewrote **every** path to `/index.html`. | Any junk URL returned 200 with the homepage (soft-404); duplicate-content risk; the custom 404 page could never be served. | Rewrite removed; `cleanUrls: true`; unknown URLs now get the real 404 (`noindex`). |
 | 3 | No `<link rel="canonical">`. | Ambiguity between `/`, `/index.html`, query-string variants. | Absolute canonical on every page. |
 | 4 | `og:image` was a relative path; no `og:url`, `twitter:image`, `og:site_name`. | Link previews on LinkedIn/WhatsApp/X are unreliable with relative image URLs. | Absolute URLs + full OG/Twitter set on every page. |
@@ -17,13 +17,13 @@ Audit of the site **before** the `seo/foundation` work, and what was done about 
 | 9 | ~16 MB of PNG art (1.0–2.2 MB each). | Slow LCP; Core Web Vitals is a ranking input. | WebP: `dist` 16 MB → 1.4 MB; `width`/`height` set (no CLS); eager + `fetchpriority=high` for the hero character. |
 | 10 | Mission cards are `role="button"` articles, not links. | Not crawlable. | Cards untouched (design and keyboard behaviour preserved). Added real links: a visible *Dossier Index* on the homepage and `[Case File →]` links inside each panel entry. |
 | 11 | Resume PDFs publicly indexable. | Resumes typically carry contact details, which would surface in results; 3 near-duplicate documents compete with the site. | Still downloadable; `X-Robots-Tag: noindex` header added. |
-| 12 | Static assets had no cache headers. | Repeat-visit performance. | `immutable` 1-year caching for hashed `/assets/index-*` and `/assets/static-*`. |
+| 12 | Static assets had no cache headers. | Repeat-visit performance. | `immutable` 1-year caching for the hashed `/assets/index-*` bundles. |
 
 ## Not changed on purpose
 
 - **Visual design, animations, boot sequence, panels, cursor** — untouched. Panel HTML was diffed before/after the data refactor: identical apart from the new Case File links.
-- **Client-side rendering of the panels** — kept. The static pages are additional, not a replacement.
-- **"Analyst Notes" and skill percentages** are in-fiction flavour; they are *not* copied to the static pages.
+- **Client-side rendering of the panels** — kept. Each route opens the same panel and also ships it pre-rendered in the HTML, so crawlers and no-JS readers get identical content.
+- **"Analyst Notes" and skill percentages** are in-fiction flavour; they stay in the panels only; the per-project write-ups (why / how it works / engineering notes) appear only on that project's own URL.
 
 ## Content that looks stale (not edited — your call)
 

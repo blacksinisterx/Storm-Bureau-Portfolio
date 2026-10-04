@@ -1,8 +1,7 @@
-// Vite plugin: SEO prerender. Works in dev + build via transformIndexHtml;
-// emits static pages, sitemap.xml, robots.txt and the static-page CSS at build.
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { buildPages, fileFor, sitemapXml, robotsTxt, homeHead, fileIndexHtml } from './pages.mjs';
+// Vite plugin: SEO prerender. Injects head metadata + the dossier index into
+// index.html (dev and build), then stamps every route onto the built
+// index.html and emits sitemap.xml / robots.txt.
+import { routes, routePage, fileFor, sitemapXml, robotsTxt, homeHead, fileIndexHtml } from './pages.mjs';
 
 export default function seoPlugin() {
   return {
@@ -12,16 +11,16 @@ export default function seoPlugin() {
       return html.replace('<!--SEO_HEAD-->', homeHead()).replace('<!--FILE_INDEX-->', fileIndexHtml());
     },
 
-    generateBundle() {
-      const css = ['tokens.css', 'static-pages.css'].map((f) => readFileSync(`src/styles/${f}`, 'utf8')).join('\n');
-      const cssName = `assets/static-${createHash('sha1').update(css).digest('hex').slice(0, 8)}.css`;
-      this.emitFile({ type: 'asset', fileName: cssName, source: css });
-
-      for (const page of buildPages('/' + cssName)) {
-        this.emitFile({ type: 'asset', fileName: fileFor(page.path), source: page.html });
-      }
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml() });
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() });
+    generateBundle: {
+      order: 'post', // after Vite has written the hashed script/css tags into index.html
+      handler(_, bundle) {
+        const home = String(bundle['index.html'].source);
+        for (const r of routes()) {
+          this.emitFile({ type: 'asset', fileName: fileFor(r.path), source: routePage(home, r) });
+        }
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml() });
+        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt() });
+      },
     },
   };
 }

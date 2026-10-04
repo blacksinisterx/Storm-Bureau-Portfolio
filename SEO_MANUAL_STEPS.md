@@ -2,10 +2,10 @@
 
 ## 1. Google Search Console (most important)
 1. https://search.google.com/search-console → **Add property** → *URL prefix* → `https://storm-bureau-portfolio.vercel.app/`
-2. Verify. Easiest: the HTML tag method — the `<meta name="google-site-verification" …>` string goes into the home `<head>` (ask Claude to add it, or put it in `index.html`). With a custom domain, use DNS.
+2. Verify with the HTML tag method. The tag is already in the home page `<head>` (added in this branch) — deploy first, then click Verify. Do not remove it afterwards. With a custom domain, use DNS.
 3. **Sitemaps** → submit `sitemap.xml`.
-4. **URL Inspection** → paste `/`, then `/about`, `/projects`, `/research` → *Request indexing*.
-5. Check back in 1–2 weeks: the *Pages* report should show 21 indexed; *Performance* shows what you appear for.
+4. **URL Inspection** → paste `/`, then `/about`, `/skills`, `/projects`, `/research`, `/contact` → *Request indexing*.
+5. Check back in 1–2 weeks: the *Pages* report should show 23 indexed; *Performance* shows what you appear for.
 
 ## 2. Bing Webmaster Tools (5 min)
 Import the property from Search Console and submit the sitemap.
@@ -17,7 +17,7 @@ Import the property from Search Console and submit the sitemap.
 Link to the portfolio from: GitHub profile and repos, LinkedIn, Hugging Face / Kaggle profiles, any published paper or preprint, dev.to / Medium posts about your projects.
 
 ## 5. Content that actually moves rankings
-Publish 2–3 real write-ups (for example "Real vs cosmetic sanitizers: lessons from building Exploit-Path Tracer") into the `ARTICLES` array. Real technical posts are what earn links.
+Publish 2–3 real write-ups (for example "Real vs cosmetic sanitizers: lessons from building Exploit-Path Tracer") on Medium, dev.to or your own blog, linking back to the matching project URL. Real technical posts are what earn links.
 
 ## 6. Add JevGuard / JevBench
 When ready, add them to `src/data/content.js` (see `SEO_CONTENT_MAP.md`). Pages, sitemap and links are automatic.

@@ -1301,3 +1301,25 @@
 .file-index a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 .file-index-cases a { color: var(--color-text-muted); }
 .file-index-cases a:hover { color: var(--color-gold-light); }
+
+/* ── Deep-linked entry (/projects/<slug>) ── */
+.entry-focus { scroll-margin-top: var(--space-6); border-left: 2px solid var(--color-gold); padding-left: var(--space-4); }
+.entry-detail { margin-top: var(--space-4); }
+.detail-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-gold);
+  margin: var(--space-4) 0 var(--space-2);
+}
+.entry-detail p,
+.entry-detail li {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+.entry-detail ul,
+.entry-detail ol { margin: 0; padding-left: 20px; }

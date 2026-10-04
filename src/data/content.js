@@ -772,11 +772,6 @@ export const RESEARCH = [
   }
 ]
 
-// Future technical write-ups. Empty on purpose: add real articles here and
-// /research/<slug> pages + sitemap entries are generated automatically.
-// { slug, title, description, date: 'YYYY-MM-DD', bodyHtml, relatedProjects: [], relatedResearch: [] }
-export const ARTICLES = []
-
 export const SKILLS = [
     {
       category: 'CORE LANGUAGES',

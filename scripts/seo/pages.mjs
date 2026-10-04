@@ -1,15 +1,17 @@
-// Build-time generators for everything Google needs that the animated SPA
-// shell can't give it: per-page <head> metadata, JSON-LD, crawlable static
-// pages (/about, /projects, /projects/<slug>, /research, /research/<slug>),
-// sitemap.xml and robots.txt.
+// Build-time SEO for the interactive site.
 //
-// Everything is derived from src/data/content.js -- the same data the
-// animated panels render from -- so adding a project there updates the panel,
-// creates its page, and adds it to the sitemap in one edit.
+// Every route (/about, /skills, /projects, /research, /contact and the
+// per-project / per-study URLs) is the REAL site: the built index.html with
+//   - its own <head> (title, description, canonical, Open Graph, JSON-LD),
+//   - the matching mission panel already rendered into the HTML, and open.
+// At runtime missions.js opens the same panel, so visitors see the animated
+// site and crawlers read identical content straight from the HTML.
 //
-// Pure functions, no I/O: the Vite plugin (plugin.mjs) does the emitting.
+// Everything derives from src/data/content.js. Pure functions, no I/O: the
+// Vite plugin (plugin.mjs) does the emitting.
 
-import { SITE, EXPERIENCE, PROJECTS, EXTRA_PROJECTS, RESEARCH, ARTICLES, SKILLS } from '../../src/data/content.js';
+import { SITE, PROJECTS, RESEARCH, SKILLS } from '../../src/data/content.js';
+import { MISSIONS, missionHTML } from '../../src/js/panels.js';
 
 /* ── helpers ─────────────────────────────────────────── */
 
@@ -20,18 +22,15 @@ export const siteUrl = () => (process.env.SITE_URL || SITE.url).replace(/\/+$/, 
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const abs = (path) => siteUrl() + (path === '/' ? '/' : path);
-const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-
-// JSON inside <script> must not be able to close the tag.
-const ldJson = (obj) =>
-  `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-
-const bySlug = (list) => Object.fromEntries(list.map((x) => [x.slug, x]));
-const P = bySlug(PROJECTS);
-const R = bySlug(RESEARCH);
-
+const abs = (path) => siteUrl() + path;
+const ldJson = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 const githubOf = (p) => (p.links || []).find((l) => /github\.com/.test(l.url))?.url;
+
+// Google Search Console ownership tag. Home page only; must stay for verification to persist.
+const GSC_VERIFICATION = '1x2IwaBqlCXGgQQxAVJX18MKGAah9STGOULBVoJti9s';
+
+const SEO_START = '<!--seo:start-->';
+const SEO_END = '<!--seo:end-->';
 
 /* ── <head> metadata ─────────────────────────────────── */
 
@@ -78,10 +77,8 @@ function personNode({ full = false } = {}) {
     sameAs: [SITE.github, SITE.linkedin],
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'FAST-NUCES' },
   };
-  // knowsAbout is only emitted on /about, where those skills are visibly listed.
-  if (full) {
-    node.knowsAbout = SKILLS.flatMap((g) => g.items.map((i) => i.name));
-  }
+  // knowsAbout is only emitted where those skills are shown (/about).
+  if (full) node.knowsAbout = SKILLS.flatMap((g) => g.items.map((i) => i.name));
   return node;
 }
 
@@ -93,15 +90,7 @@ export function homeJsonLd() {
       '@graph': [
         { '@type': 'WebSite', '@id': `${url}#website`, url, name: `${SITE.name} — Portfolio`, inLanguage: 'en', publisher: personRef() },
         personNode(),
-        {
-          '@type': 'ProfilePage',
-          '@id': `${url}#profile`,
-          url,
-          name: SITE.title,
-          inLanguage: 'en',
-          isPartOf: { '@id': `${url}#website` },
-          mainEntity: personRef(),
-        },
+        { '@type': 'ProfilePage', '@id': `${url}#profile`, url, name: SITE.title, inLanguage: 'en', isPartOf: { '@id': `${url}#website` }, mainEntity: personRef() },
       ],
     },
   ];
@@ -110,374 +99,160 @@ export function homeJsonLd() {
 const crumbs = (items) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: items.map((it, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: it.name,
-    item: abs(it.path),
-  })),
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
 });
 
-/* ── shared page chrome ──────────────────────────────── */
+const collection = (name, path, description, items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name,
+  description,
+  url: abs(path),
+  isPartOf: { '@id': `${siteUrl()}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(it.path), name: it.name })),
+  },
+});
 
-const NAV = [
-  ['/about', 'About'],
-  ['/projects', 'Projects'],
-  ['/research', 'Research'],
-];
+/* ── routes ──────────────────────────────────────────── */
 
-function chrome({ path, cssHref, head, body }) {
-  const nav = NAV.map(
-    ([href, label]) =>
-      `<a href="${href}"${path === href || path.startsWith(href + '/') ? ' aria-current="page"' : ''}>${label}</a>`
-  ).join('');
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07080f">
-  ${head}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
-  <link rel="stylesheet" href="${cssHref}">
-</head>
-<body>
-  <a class="sp-skip" href="#content">Skip to content</a>
-  <header class="sp-bar">
-    <a class="sp-brand" href="/" aria-label="Aiza Ali — home">
-      <img src="/assets/emblem.svg" alt="" width="20" height="20">
-      <span>BUREAU OF TALENT ACQUISITION</span>
-    </a>
-    <nav class="sp-nav" aria-label="Primary">
-      ${nav}
-      <a class="sp-open" href="/">Open interactive dossier →</a>
-    </nav>
-  </header>
-  <main id="content" class="sp-main">
-${body}
-  </main>
-  <footer class="sp-foot">
-    <p>${esc(SITE.name)} — ${esc(SITE.jobTitle)}</p>
-    <p class="sp-foot-links">
-      <a href="${SITE.github}" rel="me noopener noreferrer" target="_blank">GitHub</a>
-      <a href="${SITE.linkedin}" rel="me noopener noreferrer" target="_blank">LinkedIn</a>
-      <a href="mailto:${SITE.email}">Email</a>
-      <a href="/">Home</a>
-    </p>
-  </footer>
-</body>
-</html>
-`;
-}
+const HOME = { name: 'Home', path: '/' };
 
-const breadcrumbNav = (items) =>
-  `<nav class="sp-crumbs" aria-label="Breadcrumb"><ol>${items
-    .map((it, i) =>
-      i === items.length - 1
-        ? `<li aria-current="page">${esc(it.name)}</li>`
-        : `<li><a href="${it.path}">${esc(it.name)}</a></li>`
-    )
-    .join('')}</ol></nav>`;
+export function routes() {
+  const out = [];
 
-const tagList = (tags = []) =>
-  tags.length ? `<ul class="sp-tags" aria-label="Technologies">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-
-const extLinks = (links = []) =>
-  links.length
-    ? `<ul class="sp-links">${links
-        .map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a></li>`)
-        .join('')}</ul>`
-    : '';
-
-const section = (heading, inner) => (inner ? `<section class="sp-section"><h2>${esc(heading)}</h2>${inner}</section>` : '');
-
-function relatedCards(slugs, kind) {
-  const map = kind === 'research' ? R : P;
-  const items = slugs.map((s) => map[s]).filter(Boolean);
-  if (!items.length) return '';
-  return `<ul class="sp-cards">${items
-    .map(
-      (it) =>
-        `<li><a href="/${kind === 'research' ? 'research' : 'projects'}/${it.slug}"><span class="sp-card-title">${esc(it.shortName)}</span><span class="sp-card-desc">${esc(it.summary)}</span></a></li>`
-    )
-    .join('')}</ul>`;
-}
-
-/* ── pages ───────────────────────────────────────────── */
-
-function projectPage(p, cssHref) {
-  const path = `/projects/${p.slug}`;
-  const full = `${p.shortName} — ${p.kind} | ${SITE.name}`;
-  const title = full.length <= 65 ? full : `${p.shortName} | ${SITE.name}`;
-  const trail = [
-    { name: 'Home', path: '/' },
-    { name: 'Projects', path: '/projects' },
-    { name: p.shortName, path },
-  ];
-  const gh = githubOf(p);
-  const work = {
-    '@context': 'https://schema.org',
-    '@type': gh ? 'SoftwareSourceCode' : 'CreativeWork',
-    name: p.name,
-    description: p.summary,
-    url: abs(path),
-    inLanguage: 'en',
-    dateCreated: (p.meta || [])[0],
-    keywords: (p.tags || []).join(', '),
-    author: personRef(),
-    ...(gh ? { codeRepositoryUrl: gh } : {}),
-  };
-  const body = `
-    ${breadcrumbNav(trail)}
-    <article>
-      <p class="sp-kicker">CASE FILE · ${esc((p.meta || []).join(' · '))}</p>
-      <h1>${esc(p.name)}</h1>
-      <p class="sp-lead">${esc(p.summary)}</p>
-      ${section('Overview', `<p class="sp-body">${p.bodyHtml}</p>`)}
-      ${section('Why it exists', p.why ? `<p class="sp-body">${esc(p.why)}</p>` : '')}
-      ${section('How it works', p.howItWorks ? `<ol class="sp-steps">${p.howItWorks.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '')}
-      ${section('Engineering notes', p.engineering ? `<ul class="sp-notes">${p.engineering.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '')}
-      ${section('Technologies', tagList(p.tags))}
-      ${section('See it', extLinks(p.links))}
-      ${section('Related case files', relatedCards(p.related || [], 'project'))}
-      ${section('Related research', relatedCards(p.relatedResearch || [], 'research'))}
-    </article>
-    <p class="sp-back"><a href="/projects">← All projects</a> · <a href="/">Home</a></p>`;
-  const head = headTags({ title, description: p.summary, path, jsonld: [crumbs(trail), work] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
-
-function projectsIndex(cssHref) {
-  const path = '/projects';
-  const title = `Projects — Agentic AI, AI Security & Generative AI | ${SITE.name}`;
-  const description = `${PROJECTS.length} case files by ${SITE.name}: multi-agent systems, AI security agents, generative AI applications and privacy-first browser tools.`;
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Projects', path }];
-  const list = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Projects',
-    description,
-    url: abs(path),
-    isPartOf: { '@id': `${siteUrl()}/#website` },
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/projects/${p.slug}`), name: p.name })),
-    },
-  };
-  const cards = PROJECTS.map(
-    (p) => `
-      <li class="sp-project">
-        <h2><a href="/projects/${p.slug}">${esc(p.name)}</a></h2>
-        <p class="sp-meta">${esc((p.meta || []).join(' · '))}</p>
-        <p>${esc(p.summary)}</p>
-        ${tagList(p.tags)}
-      </li>`
-  ).join('');
-  const extra = EXTRA_PROJECTS
-    ? section('Additional engineering', `<p class="sp-body">${EXTRA_PROJECTS.bodyHtml}</p>${tagList(EXTRA_PROJECTS.tags)}`)
-    : '';
-  const body = `
-    ${breadcrumbNav(trail)}
-    <p class="sp-kicker">FIELD OPERATIONS</p>
-    <h1>Projects</h1>
-    <p class="sp-lead">${esc(description)} Each one has its own case file covering what it does, how it works and what it is built with.</p>
-    <ol class="sp-projects">${cards}</ol>
-    ${extra}
-    <p class="sp-back"><a href="/research">Read the research →</a> · <a href="/about">About ${esc(SITE.name)}</a> · <a href="/">Home</a></p>`;
-  const head = headTags({ title, description, path, jsonld: [crumbs(trail), list] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
-
-function researchPage(r, cssHref) {
-  const path = `/research/${r.slug}`;
-  const title = `${r.shortName} | ${SITE.name} — Research`;
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: r.shortName, path }];
-  const work = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    genre: 'Research',
-    name: r.name,
-    description: r.summary,
-    url: abs(path),
-    inLanguage: 'en',
-    dateCreated: (r.meta || [])[0],
-    keywords: (r.tags || []).join(', '),
-    author: personRef(),
-  };
-  const body = `
-    ${breadcrumbNav(trail)}
-    <article>
-      <p class="sp-kicker">RESEARCH · ${esc((r.meta || []).join(' · '))}${r.pub ? ' · ' + esc(r.pub.text.toUpperCase()) : ''}</p>
-      <h1>${esc(r.name)}</h1>
-      <p class="sp-lead">${esc(r.summary)}</p>
-      ${section('Findings', `<p class="sp-body">${r.bodyHtml}</p>`)}
-      ${section('Topics and methods', tagList(r.tags))}
-      ${section('Code', extLinks(r.links))}
-      ${section('Related projects', relatedCards(r.relatedProjects || [], 'project'))}
-      ${section('Related research', relatedCards(r.relatedResearch || [], 'research'))}
-    </article>
-    <p class="sp-back"><a href="/research">← All research</a> · <a href="/projects">Projects</a> · <a href="/">Home</a></p>`;
-  const head = headTags({ title, description: r.summary, path, jsonld: [crumbs(trail), work] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
-
-function articlePage(a, cssHref) {
-  const path = `/research/${a.slug}`;
-  const title = `${a.title} | ${SITE.name}`;
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: a.title, path }];
-  const art = {
-    '@context': 'https://schema.org',
-    '@type': 'TechArticle',
-    headline: a.title,
-    description: a.description,
-    url: abs(path),
-    datePublished: a.date,
-    inLanguage: 'en',
-    author: personRef(),
-  };
-  const body = `
-    ${breadcrumbNav(trail)}
-    <article>
-      <p class="sp-kicker">WRITING · ${esc(a.date)}</p>
-      <h1>${esc(a.title)}</h1>
-      <div class="sp-body sp-prose">${a.bodyHtml}</div>
-      ${section('Related projects', relatedCards(a.relatedProjects || [], 'project'))}
-      ${section('Related research', relatedCards(a.relatedResearch || [], 'research'))}
-    </article>
-    <p class="sp-back"><a href="/research">← All research</a> · <a href="/">Home</a></p>`;
-  const head = headTags({ title, description: a.description, path, ogType: 'article', jsonld: [crumbs(trail), art] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
-
-function researchIndex(cssHref) {
-  const path = '/research';
-  const title = `Research — Agentic AI Security, Unlearning & LLM Safety | ${SITE.name}`;
-  const description = `Independent and course research by ${SITE.name} on agentic AI security, federated unlearning, multi-turn LLM safety benchmarking, data-to-text generation and CNN architectures.`;
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Research', path }];
-  const list = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Research',
-    description,
-    url: abs(path),
-    isPartOf: { '@id': `${siteUrl()}/#website` },
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: [...RESEARCH.map((r) => ({ name: r.name, url: abs(`/research/${r.slug}`) })), ...ARTICLES.map((a) => ({ name: a.title, url: abs(`/research/${a.slug}`) }))].map(
-        (x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })
-      ),
-    },
-  };
-  const cards = RESEARCH.map(
-    (r) => `
-      <li class="sp-project">
-        <h2><a href="/research/${r.slug}">${esc(r.name)}</a></h2>
-        <p class="sp-meta">${esc((r.meta || []).join(' · '))}${r.pub ? ' · ' + esc(r.pub.text) : ''}</p>
-        <p>${esc(r.summary)}</p>
-        ${tagList(r.tags)}
-      </li>`
-  ).join('');
-  const writing = ARTICLES.length
-    ? section(
-        'Writing',
-        `<ol class="sp-projects">${ARTICLES.map(
-          (a) => `<li class="sp-project"><h2><a href="/research/${a.slug}">${esc(a.title)}</a></h2><p class="sp-meta">${esc(a.date)}</p><p>${esc(a.description)}</p></li>`
-        ).join('')}</ol>`
-      )
-    : '';
-  const body = `
-    ${breadcrumbNav(trail)}
-    <p class="sp-kicker">RESEARCH DIVISION</p>
-    <h1>Research</h1>
-    <p class="sp-lead">${esc(description)}</p>
-    <ol class="sp-projects">${cards}</ol>
-    ${writing}
-    <p class="sp-back"><a href="/projects">See the projects →</a> · <a href="/about">About ${esc(SITE.name)}</a> · <a href="/">Home</a></p>`;
-  const head = headTags({ title, description, path, jsonld: [crumbs(trail), list] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
-
-function aboutPage(cssHref) {
-  const path = '/about';
-  const title = `About ${SITE.name} | ${SITE.jobTitle}, Generative AI & Automation`;
-  const description = `${SITE.name} is an Agentic AI Engineer: B.S. Artificial Intelligence at FAST-NUCES, teaching assistant for Agentic AI, focused on multi-agent systems, generative AI, AI automation and AI security.`;
-  const trail = [{ name: 'Home', path: '/' }, { name: 'About', path }];
-  const profile = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { ...personNode({ full: true }), url: siteUrl() + '/' },
+  out.push({
+    path: '/about', id: '01', h1: `About ${SITE.name} — ${SITE.jobTitle}`, ogType: 'profile',
+    title: `About ${SITE.name} | ${SITE.jobTitle}, Generative AI & Automation`,
+    description: `${SITE.name} is an Agentic AI Engineer: B.S. Artificial Intelligence at FAST-NUCES, teaching assistant for Agentic AI, focused on multi-agent systems, generative AI, AI automation and AI security.`,
+    jsonld: [
+      crumbs([HOME, { name: 'About', path: '/about' }]),
       {
-        '@type': 'ProfilePage',
-        '@id': `${abs(path)}#profile`,
-        url: abs(path),
-        name: `About ${SITE.name}`,
-        inLanguage: 'en',
-        isPartOf: { '@id': `${siteUrl()}/#website` },
-        mainEntity: personRef(),
+        '@context': 'https://schema.org',
+        '@graph': [
+          personNode({ full: true }),
+          { '@type': 'ProfilePage', '@id': `${abs('/about')}#profile`, url: abs('/about'), name: `About ${SITE.name}`, inLanguage: 'en', isPartOf: { '@id': `${siteUrl()}/#website` }, mainEntity: personRef() },
+        ],
       },
     ],
-  };
-  const exp = EXPERIENCE.map(
-    (e) => `
-      <li class="sp-project">
-        <h3>${esc(e.name)}</h3>
-        <p class="sp-meta">${esc((e.meta || []).join(' · '))}</p>
-        <p>${e.bodyHtml}</p>
-        ${tagList(e.tags)}
-      </li>`
-  ).join('');
-  const skills = SKILLS.map(
-    (g) => `<div class="sp-skillgroup"><h3>${esc(g.category)}</h3><ul class="sp-tags">${g.items.map((i) => `<li>${esc(i.name)}</li>`).join('')}</ul></div>`
-  ).join('');
-  const featured = ['exploit-path-tracer', 'deposition-contradiction-finder', 'secure-multi-tenant-agentic-rag', 'aura-ai-ux-auditor'];
-  const body = `
-    ${breadcrumbNav(trail)}
-    <p class="sp-kicker">SUBJECT PROFILE</p>
-    <h1>About ${esc(SITE.name)}</h1>
-    <p class="sp-lead">${esc(SITE.name)} is an ${esc(SITE.jobTitle)} focused on autonomous agentic system design, adversarial AI threat modeling and production-grade multi-agent orchestration.</p>
-    ${section('Education', `<p class="sp-body"><strong>B.S. Artificial Intelligence</strong>, FAST-NUCES, Islamabad. CGPA 3.62 / 4.0, Dean's List five times and Rector's List once.</p>`)}
-    ${section('Experience', `<ol class="sp-projects">${exp}</ol>`)}
-    ${section('Skills', skills)}
-    ${section('Selected work', `${relatedCards(featured, 'project')}<p class="sp-body"><a href="/projects">All ${PROJECTS.length} projects →</a> · <a href="/research">Research →</a></p>`)}
-    ${section('Profiles and contact', `<ul class="sp-links"><li><a href="${SITE.github}" rel="me noopener noreferrer" target="_blank">GitHub ↗</a></li><li><a href="${SITE.linkedin}" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li></ul>`)}
-    ${section('Resume', `<ul class="sp-links">${SITE.resumes.map((r) => `<li><a href="${r.href}">${esc(r.label)} (PDF)</a></li>`).join('')}</ul>`)}
-    <p class="sp-back"><a href="/">← Home</a></p>`;
-  const head = headTags({ title, description, path, ogType: 'profile', jsonld: [crumbs(trail), profile] });
-  return { path, html: chrome({ path, cssHref, head, body }) };
-}
+  });
 
-/* ── public API used by the plugin ───────────────────── */
+  out.push({
+    path: '/skills', id: '02', h1: `Skills — ${SITE.name}, ${SITE.jobTitle}`,
+    title: `Skills — LangGraph, CrewAI, PyTorch & Python | ${SITE.name}`,
+    description: `Technical skills of ${SITE.name}, Agentic AI Engineer: Python, LangChain / LangGraph, CrewAI, PyTorch, multi-agent systems, RAG architecture, MCP tools and local LLMs.`,
+    jsonld: [crumbs([HOME, { name: 'Skills', path: '/skills' }])],
+  });
 
-export function buildPages(cssHref) {
-  return [
-    aboutPage(cssHref),
-    projectsIndex(cssHref),
-    ...PROJECTS.map((p) => projectPage(p, cssHref)),
-    researchIndex(cssHref),
-    ...RESEARCH.map((r) => researchPage(r, cssHref)),
-    ...ARTICLES.map((a) => articlePage(a, cssHref)),
-  ];
+  const projDesc = `${PROJECTS.length} case files by ${SITE.name}: multi-agent systems, AI security agents, generative AI applications and privacy-first browser tools.`;
+  out.push({
+    path: '/projects', id: '03', h1: `Projects — ${SITE.name}`,
+    title: `Projects — Agentic AI, AI Security & Generative AI | ${SITE.name}`,
+    description: projDesc,
+    jsonld: [
+      crumbs([HOME, { name: 'Projects', path: '/projects' }]),
+      collection('Projects', '/projects', projDesc, PROJECTS.map((p) => ({ name: p.name, path: `/projects/${p.slug}` }))),
+    ],
+  });
+
+  for (const p of PROJECTS) {
+    const path = `/projects/${p.slug}`;
+    const full = `${p.shortName} — ${p.kind} | ${SITE.name}`;
+    const gh = githubOf(p);
+    out.push({
+      path, id: '03', expand: p.slug, h1: p.name,
+      title: full.length <= 65 ? full : `${p.shortName} | ${SITE.name}`,
+      description: p.summary,
+      jsonld: [
+        crumbs([HOME, { name: 'Projects', path: '/projects' }, { name: p.shortName, path }]),
+        {
+          '@context': 'https://schema.org',
+          '@type': gh ? 'SoftwareSourceCode' : 'CreativeWork',
+          name: p.name, description: p.summary, url: abs(path), inLanguage: 'en',
+          dateCreated: (p.meta || [])[0], keywords: (p.tags || []).join(', '), author: personRef(),
+          ...(gh ? { codeRepositoryUrl: gh } : {}),
+        },
+      ],
+    });
+  }
+
+  const resDesc = `Independent and course research by ${SITE.name} on agentic AI security, federated unlearning, multi-turn LLM safety benchmarking, data-to-text generation and CNN architectures.`;
+  out.push({
+    path: '/research', id: '04', h1: `Research — ${SITE.name}`,
+    title: `Research — Agentic AI Security, Unlearning & LLM Safety | ${SITE.name}`,
+    description: resDesc,
+    jsonld: [
+      crumbs([HOME, { name: 'Research', path: '/research' }]),
+      collection('Research', '/research', resDesc, RESEARCH.map((r) => ({ name: r.name, path: `/research/${r.slug}` }))),
+    ],
+  });
+
+  for (const r of RESEARCH) {
+    const path = `/research/${r.slug}`;
+    out.push({
+      path, id: '04', expand: r.slug, h1: r.name,
+      title: `${r.shortName} | ${SITE.name} — Research`,
+      description: r.summary,
+      jsonld: [
+        crumbs([HOME, { name: 'Research', path: '/research' }, { name: r.shortName, path }]),
+        {
+          '@context': 'https://schema.org', '@type': 'CreativeWork', genre: 'Research',
+          name: r.name, description: r.summary, url: abs(path), inLanguage: 'en',
+          dateCreated: (r.meta || [])[0], keywords: (r.tags || []).join(', '), author: personRef(),
+        },
+      ],
+    });
+  }
+
+  out.push({
+    path: '/contact', id: '05', h1: `Contact ${SITE.name}`,
+    title: `Contact ${SITE.name} | ${SITE.jobTitle}`,
+    description: `Get in touch with ${SITE.name}, ${SITE.jobTitle}: email, GitHub, LinkedIn and a contact form.`,
+    jsonld: [crumbs([HOME, { name: 'Contact', path: '/contact' }])],
+  });
+
+  return out;
 }
 
 // "/projects/x" -> "projects/x.html" (Vercel cleanUrls maps /projects/x back to it)
 export const fileFor = (path) => path.replace(/^\//, '') + '.html';
 
+/* ── stamping a route onto the built index.html ──────── */
+
+function must(html, re, replacement, what) {
+  if (!re.test(html)) throw new Error(`seo: could not find ${what} in index.html (markup changed?)`);
+  return html.replace(re, replacement);
+}
+
+export function routePage(homeHtml, r) {
+  const m = MISSIONS[r.id];
+  const badge = m.badge === 'classified' ? 'CLASSIFIED' : 'ACTIVE';
+  let h = homeHtml;
+
+  h = must(h, new RegExp(`${SEO_START}[\\s\\S]*?${SEO_END}`),
+    () => headTags({ title: r.title, description: r.description, path: r.path, jsonld: r.jsonld, ogType: r.ogType }), 'seo markers');
+  h = must(h, /<h1 class="sr-only">[^<]*<\/h1>/, () => `<h1 class="sr-only">${esc(r.h1)}</h1>`, 'sr-only h1');
+
+  // the mission panel, rendered open
+  h = must(h, /(<div class="mission-panel"[^>]*?)aria-hidden="true">/, '$1aria-hidden="false" style="display:flex">', 'mission panel');
+  h = must(h, /<img class="panel-header-bg" src="" alt="" aria-hidden="true">/, () => `<img class="panel-header-bg" src="${m.scene}" alt="Mission ${r.id} scene" aria-hidden="true">`, 'panel header image');
+  h = must(h, /<span class="panel-mission-code"><\/span>/, () => `<span class="panel-mission-code">${m.code}</span>`, 'panel code');
+  h = must(h, /<h2 class="panel-mission-title"><\/h2>/, () => `<h2 class="panel-mission-title">${esc(m.title)}</h2>`, 'panel title');
+  h = must(h, /<span class="panel-classification-badge classification-badge"><\/span>/,
+    () => `<span class="panel-classification-badge classification-badge ${m.badge}">${badge}</span>`, 'panel badge');
+  h = must(h, /(<div class="panel-body" id="panel-body"[^>]*>)<\/div>/, (_, open) => `${open}${missionHTML(r.id, { expand: r.expand })}</div>`, 'panel body');
+  h = must(h, /id="board-overlay"/, 'id="board-overlay" style="display:block"', 'board overlay');
+  return h;
+}
+
+/* ── sitemap / robots ────────────────────────────────── */
+
 export function sitemapXml() {
-  const urls = [
-    { path: '/' },
-    { path: '/about' },
-    { path: '/projects' },
-    ...PROJECTS.map((p) => ({ path: `/projects/${p.slug}` })),
-    { path: '/research' },
-    ...RESEARCH.map((r) => ({ path: `/research/${r.slug}` })),
-    ...ARTICLES.map((a) => ({ path: `/research/${a.slug}`, lastmod: a.date })),
-  ];
+  const urls = ['/', ...routes().map((r) => r.path)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${abs(u.path)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}
+${urls.map((p) => `  <url><loc>${abs(p)}</loc></url>`).join('\n')}
 </urlset>
 `;
 }
@@ -490,27 +265,23 @@ Sitemap: ${siteUrl()}/sitemap.xml
 
 /* ── homepage injections (index.html markers) ────────── */
 
-// Google Search Console ownership tag. Home page only; must stay for verification to persist.
-const GSC_VERIFICATION = '1x2IwaBqlCXGgQQxAVJX18MKGAah9STGOULBVoJti9s';
-
 export function homeHead() {
   return (
-    `<meta name="google-site-verification" content="${GSC_VERIFICATION}">
-  ` +
-    headTags({ title: SITE.title, description: SITE.description, path: '/', jsonld: homeJsonLd() })
+    SEO_START +
+    `<meta name="google-site-verification" content="${GSC_VERIFICATION}">\n  ` +
+    headTags({ title: SITE.title, description: SITE.description, path: '/', jsonld: homeJsonLd() }) +
+    SEO_END
   );
 }
 
-// Real, visible links to every important page. Styled to blend into the
-// bureau board (see .file-index in components.css).
+// Real, visible links to every section and case file.
 export function fileIndexHtml() {
+  const sections = [['/about', `About ${SITE.name}`], ['/skills', 'Skills'], ['/projects', `Projects (${PROJECTS.length} case files)`], ['/research', `Research (${RESEARCH.length})`], ['/contact', 'Contact']];
   return `<nav class="file-index" aria-labelledby="file-index-title">
         <h2 class="file-index-title" id="file-index-title">DOSSIER INDEX</h2>
         <p class="file-index-lede">${esc(SITE.name)} — ${esc(SITE.jobTitle)}. Multi-agent systems, generative AI, AI automation and AI security.</p>
         <ul class="file-index-main">
-          <li><a href="/about">About ${esc(SITE.name)}</a></li>
-          <li><a href="/projects">Projects (${PROJECTS.length} case files)</a></li>
-          <li><a href="/research">Research (${RESEARCH.length})</a></li>
+          ${sections.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('\n          ')}
         </ul>
         <ul class="file-index-cases" aria-label="Project case files">
           ${PROJECTS.map((p) => `<li><a href="/projects/${p.slug}">${esc(p.shortName)}</a></li>`).join('\n          ')}

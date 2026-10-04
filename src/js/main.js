@@ -11,6 +11,7 @@ import { initCharacter } from './character.js';
 import { initMissions } from './missions.js';
 import { initBoot } from './boot.js';
 import { initResume } from './resume.js';
+import { routeFor } from './panels.js';
 
 /* ── Custom cursor ── */
 function initCursor() {
@@ -138,7 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initProfessionalMode();
   initResume();
 
-  if (isPro || alreadyBooted) {
+  if (isPro || alreadyBooted || routeFor(location.pathname)) {
+    // boot skipped (repeat visit, pro mode, deep link): the overlay must not stay on top
+    document.getElementById('boot-screen').style.display = 'none';
     app.style.opacity = '1';
   } else {
     initBoot();
